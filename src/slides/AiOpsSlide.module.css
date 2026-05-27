@@ -1,0 +1,359 @@
+.aiOps {
+  background: var(--background);
+  padding: 0 0 44px 0;
+}
+
+.orb1 {
+  width: 460px;
+  height: 460px;
+  top: -130px;
+  right: -80px;
+  background: radial-gradient(
+    circle at 40% 40%,
+    var(--accent),
+    color-mix(in srgb, var(--cyan) 28%, transparent) 55%,
+    transparent 75%
+  );
+}
+
+.orb2 {
+  width: 330px;
+  height: 330px;
+  bottom: -70px;
+  left: -50px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--purple-deep),
+    color-mix(in srgb, var(--pink) 18%, transparent) 58%,
+    transparent 78%
+  );
+}
+
+.body {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  gap: 16px;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: center;
+}
+
+.headText {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.76rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.title {
+  margin: 0;
+  font-size: 2.25rem;
+  line-height: 1.12;
+  color: var(--foreground);
+  letter-spacing: -0.6px;
+  max-width: 720px;
+}
+
+.lead {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  max-width: 760px;
+}
+
+.leadA {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+
+.leadB {
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 600;
+}
+
+.loopStage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loop {
+  width: 340px;
+  height: 118px;
+  filter: drop-shadow(0 14px 28px color-mix(in srgb, var(--accent) 22%, transparent));
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.column {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--secondary) 86%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  min-width: 0;
+}
+
+.column::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green), var(--accent), var(--cyan));
+  opacity: 0.78;
+}
+
+.columnTitle {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.25;
+  color: var(--foreground);
+  letter-spacing: -0.2px;
+  font-weight: 700;
+}
+
+.columnSubhead {
+  margin: 3px 0 0 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.cardList {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-overlay);
+  border: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
+  border-radius: 12px;
+  padding: 12px 14px 12px 17px;
+  min-width: 0;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 0;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--green), var(--accent));
+  opacity: 0.85;
+}
+
+.cardTitle {
+  display: block;
+  color: var(--green);
+  font-size: 1rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.1px;
+}
+
+.cardBullets {
+  margin: 6px 0 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 3px;
+}
+
+.bullet {
+  position: relative;
+  padding-left: 13px;
+  color: color-mix(in srgb, var(--foreground) 88%, transparent);
+  font-size: 0.88rem;
+  line-height: 1.34;
+}
+
+.bullet::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--green);
+  box-shadow: 0 0 5px color-mix(in srgb, var(--green) 55%, transparent);
+}
+
+.callout {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--border));
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 18%, var(--secondary)) 0%,
+    color-mix(in srgb, var(--purple-deep) 24%, var(--secondary)) 100%
+  );
+  padding: 18px 22px;
+}
+
+.callout::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--accent), var(--green));
+}
+
+.calloutText {
+  margin: 0;
+  text-align: center;
+  font-size: 1.36rem;
+  line-height: 1.3;
+  letter-spacing: -0.3px;
+}
+
+.calloutA {
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+
+.calloutB {
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+}
+
+@keyframes aiOpsFadeDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes aiOpsFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes aiOpsFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes loopIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes haloAiPulse {
+  0%, 100% { opacity: 0.6; }
+  50%      { opacity: 1; }
+}
+
+@keyframes linkPulse {
+  0%, 100% { opacity: 0.5; }
+  50%      { opacity: 1; }
+}
+
+@keyframes tokenFly {
+  0%   { cx: 96px; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { cx: 226px; opacity: 0; }
+}
+
+@keyframes markPulse {
+  0%, 100% { filter: drop-shadow(0 0 0 transparent); }
+  50%      { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 55%, transparent)); }
+}
+
+@keyframes markPulseB {
+  0%, 100% { filter: drop-shadow(0 0 0 transparent); }
+  50%      { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--cyan) 55%, transparent)); }
+}
+
+:global(.slide.active) .eyebrow,
+:global(.slide.active) .title,
+:global(.slide.active) .lead,
+:global(.slide.active) .loop,
+:global(.slide.active) .column,
+:global(.slide.active) .card,
+:global(.slide.active) .callout {
+  opacity: 0;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:global(.slide.active) .eyebrow { animation: aiOpsFadeIn 0.45s 0.05s forwards; }
+:global(.slide.active) .title   { animation: aiOpsFadeDown 0.55s 0.12s forwards; }
+:global(.slide.active) .lead    { animation: aiOpsFadeIn 0.5s 0.30s forwards; }
+:global(.slide.active) .loop    { animation: loopIn 0.6s 0.40s forwards; }
+
+:global(.slide.active) .aiHalo  { animation: haloAiPulse 4s 1s ease-in-out infinite; }
+:global(.slide.active) .linkBar { animation: linkPulse 2.2s 1s ease-in-out infinite; }
+:global(.slide.active) .markGh  { animation: markPulse 3.4s 1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+:global(.slide.active) .markCp  { animation: markPulseB 3.4s 1.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+:global(.slide.active) .token   { animation: tokenFly 2.4s linear infinite; }
+:global(.slide.active) .token0  { animation-delay: 0.0s; }
+:global(.slide.active) .token1  { animation-delay: 0.6s; }
+:global(.slide.active) .token2  { animation-delay: 1.2s; }
+:global(.slide.active) .token3  { animation-delay: 1.8s; }
+
+:global(.slide.active) .column  { animation: aiOpsFadeUp 0.55s forwards; }
+:global(.slide.active) .column:nth-child(1) { animation-delay: 0.50s; }
+:global(.slide.active) .column:nth-child(2) { animation-delay: 0.60s; }
+
+:global(.slide.active) .card    { animation: aiOpsFadeUp 0.45s forwards; }
+:global(.slide.active) .column:nth-child(1) .card:nth-child(1) { animation-delay: 0.68s; }
+:global(.slide.active) .column:nth-child(1) .card:nth-child(2) { animation-delay: 0.76s; }
+:global(.slide.active) .column:nth-child(1) .card:nth-child(3) { animation-delay: 0.84s; }
+:global(.slide.active) .column:nth-child(2) .card:nth-child(1) { animation-delay: 0.74s; }
+:global(.slide.active) .column:nth-child(2) .card:nth-child(2) { animation-delay: 0.82s; }
+:global(.slide.active) .column:nth-child(2) .card:nth-child(3) { animation-delay: 0.90s; }
+
+:global(.slide.active) .callout { animation: aiOpsFadeUp 0.5s 1.05s forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.slide.active) .eyebrow,
+  :global(.slide.active) .title,
+  :global(.slide.active) .lead,
+  :global(.slide.active) .loop,
+  :global(.slide.active) .column,
+  :global(.slide.active) .card,
+  :global(.slide.active) .callout,
+  :global(.slide.active) .aiHalo,
+  :global(.slide.active) .linkBar,
+  :global(.slide.active) .markGh,
+  :global(.slide.active) .markCp,
+  :global(.slide.active) .token {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

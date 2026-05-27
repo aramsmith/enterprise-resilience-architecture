@@ -1,0 +1,329 @@
+.bccBackup {
+  background: var(--background);
+  padding: 0 0 44px 0;
+}
+
+.orb1 {
+  width: 500px;
+  height: 500px;
+  top: -150px;
+  right: -120px;
+  background: radial-gradient(
+    circle at 40% 40%,
+    var(--accent),
+    color-mix(in srgb, var(--cyan) 28%, transparent) 55%,
+    transparent 75%
+  );
+}
+
+.orb2 {
+  width: 360px;
+  height: 360px;
+  bottom: -70px;
+  left: -50px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--purple-deep),
+    color-mix(in srgb, var(--purple-deep) 28%, transparent) 60%,
+    transparent 78%
+  );
+}
+
+.body {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  gap: 16px;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: center;
+}
+
+.headText {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.76rem;
+  color: var(--accent);
+}
+
+.title {
+  margin: 0;
+  max-width: 720px;
+  font-size: 2.25rem;
+  line-height: 1.12;
+  color: var(--foreground);
+  letter-spacing: -0.6px;
+}
+
+.lead {
+  margin: 0;
+  max-width: 760px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.leadA {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+
+.leadB {
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 600;
+}
+
+.vaultStage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.vault {
+  width: 285px;
+  height: 285px;
+  filter: drop-shadow(0 22px 42px color-mix(in srgb, var(--accent) 32%, transparent));
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 2px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 124px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--surface-overlay) 64%, var(--secondary)) 0%,
+    var(--secondary) 100%
+  );
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 16px 16px 14px;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green), var(--accent), var(--cyan));
+  opacity: 0.78;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  right: -36px;
+  bottom: -42px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--green) 16%, transparent);
+}
+
+.cardLabel {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 8px 0;
+  color: var(--green);
+  font-size: 1.06rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.cardBody {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: color-mix(in srgb, var(--foreground) 88%, transparent);
+  font-size: 0.96rem;
+  line-height: 1.45;
+}
+
+.callout {
+  margin-top: 2px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--border));
+  border-radius: 16px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent) 15%, var(--secondary)) 0%,
+    color-mix(in srgb, var(--purple-deep) 22%, var(--secondary)) 100%
+  );
+  padding: 14px 20px;
+}
+
+.callout::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: var(--accent);
+}
+
+.calloutText {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 0.98rem;
+  line-height: 1.35;
+  font-weight: 650;
+}
+
+@keyframes bccBackupFadeDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bccBackupFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bccBackupFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes vaultIn {
+  from { opacity: 0; transform: scale(0.85) rotate(-4deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes vaultFloat {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes haloPulse {
+  0%   { opacity: 0.65; transform: scale(1); transform-origin: 110px 110px; }
+  50%  { opacity: 1; transform: scale(1.05); transform-origin: 110px 110px; }
+  100% { opacity: 0.65; transform: scale(1); transform-origin: 110px 110px; }
+}
+
+@keyframes shieldGlow {
+  0%, 100% { filter: drop-shadow(0 0 0 transparent); }
+  50%      { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 60%, transparent)); }
+}
+
+@keyframes dialSpin {
+  from { transform: rotate(0deg); transform-origin: 110px 113px; }
+  to   { transform: rotate(360deg); transform-origin: 110px 113px; }
+}
+
+@keyframes keyPress {
+  0%, 88%, 100% { fill: #11141c; }
+  90%, 96%      { fill: #49C5B1; }
+}
+
+@keyframes lcdFill {
+  0%, 100% { opacity: 0.15; }
+  50%      { opacity: 1; }
+}
+
+:global(.slide.active) .eyebrow,
+:global(.slide.active) .title,
+:global(.slide.active) .lead,
+:global(.slide.active) .vault,
+:global(.slide.active) .card,
+:global(.slide.active) .callout {
+  opacity: 0;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:global(.slide.active) .eyebrow { animation: bccBackupFadeIn 0.45s 0.05s forwards; }
+:global(.slide.active) .title   { animation: bccBackupFadeDown 0.55s 0.12s forwards; }
+:global(.slide.active) .lead    { animation: bccBackupFadeIn 0.5s 0.30s forwards; }
+
+:global(.slide.active) .vault {
+  animation:
+    vaultIn 0.75s 0.40s forwards,
+    vaultFloat 5s 1.2s ease-in-out infinite;
+}
+
+:global(.slide.active) .halo {
+  animation: haloPulse 4s 1.4s ease-in-out infinite;
+}
+
+:global(.slide.active) .shield {
+  animation: shieldGlow 4s 1.6s ease-in-out infinite;
+}
+
+/* Keypad: random-looking flash order (different delays + slightly varied durations
+   so the pattern never repeats in lockstep) */
+:global(.slide.active) .key rect {
+  animation: keyPress 6s linear infinite;
+}
+:global(.slide.active) .key0 rect  { animation-delay: 2.3s; animation-duration: 5.8s; }
+:global(.slide.active) .key1 rect  { animation-delay: 4.7s; animation-duration: 6.2s; }
+:global(.slide.active) .key2 rect  { animation-delay: 0.8s; animation-duration: 6.7s; }
+:global(.slide.active) .key3 rect  { animation-delay: 5.4s; animation-duration: 5.5s; }
+:global(.slide.active) .key4 rect  { animation-delay: 1.6s; animation-duration: 6.1s; }
+:global(.slide.active) .key5 rect  { animation-delay: 3.1s; animation-duration: 5.9s; }
+:global(.slide.active) .key6 rect  { animation-delay: 0.2s; animation-duration: 6.4s; }
+:global(.slide.active) .key7 rect  { animation-delay: 5.0s; animation-duration: 5.7s; }
+:global(.slide.active) .key8 rect  { animation-delay: 2.8s; animation-duration: 6.3s; }
+:global(.slide.active) .key9 rect  { animation-delay: 4.1s; animation-duration: 5.6s; }
+:global(.slide.active) .key10 rect { animation-delay: 1.2s; animation-duration: 6.5s; }
+:global(.slide.active) .key11 rect { animation-delay: 3.7s; animation-duration: 6.0s; }
+
+/* LCD dots fill in irregular order */
+:global(.slide.active) .lcdDot     { animation: lcdFill 6s ease-in-out infinite; }
+:global(.slide.active) .lcdDot1    { animation-delay: 1.8s; animation-duration: 5.7s; }
+:global(.slide.active) .lcdDot2    { animation-delay: 4.2s; animation-duration: 6.3s; }
+:global(.slide.active) .lcdDot3    { animation-delay: 0.6s; animation-duration: 5.9s; }
+:global(.slide.active) .lcdDot4    { animation-delay: 3.4s; animation-duration: 6.1s; }
+
+:global(.slide.active) .card    { animation: bccBackupFadeUp 0.5s forwards; }
+:global(.slide.active) .card:nth-child(1) { animation-delay: 0.56s; }
+:global(.slide.active) .card:nth-child(2) { animation-delay: 0.64s; }
+:global(.slide.active) .card:nth-child(3) { animation-delay: 0.72s; }
+:global(.slide.active) .card:nth-child(4) { animation-delay: 0.80s; }
+:global(.slide.active) .card:nth-child(5) { animation-delay: 0.88s; }
+:global(.slide.active) .card:nth-child(6) { animation-delay: 0.96s; }
+
+:global(.slide.active) .callout { animation: bccBackupFadeUp 0.5s 1.10s forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.slide.active) .eyebrow,
+  :global(.slide.active) .title,
+  :global(.slide.active) .lead,
+  :global(.slide.active) .vault,
+  :global(.slide.active) .card,
+  :global(.slide.active) .callout,
+  :global(.slide.active) .halo,
+  :global(.slide.active) .shield,
+  :global(.slide.active) .key rect,
+  :global(.slide.active) .lcdDot {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

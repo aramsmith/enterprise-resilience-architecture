@@ -1,0 +1,209 @@
+.scenarios {
+  background: var(--background);
+  padding: 0 0 44px 0;
+}
+
+.orb1 {
+  width: 480px;
+  height: 480px;
+  top: -140px;
+  right: -100px;
+  background: radial-gradient(
+    circle at 40% 40%,
+    var(--accent),
+    color-mix(in srgb, var(--cyan) 28%, transparent) 55%,
+    transparent 75%
+  );
+}
+
+.orb2 {
+  width: 340px;
+  height: 340px;
+  bottom: -60px;
+  left: -60px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--purple-deep),
+    color-mix(in srgb, var(--purple-deep) 26%, transparent) 60%,
+    transparent 78%
+  );
+}
+
+.body {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  color: var(--accent);
+  margin: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 2.4rem;
+  line-height: 1.15;
+  color: var(--foreground);
+  letter-spacing: -0.5px;
+}
+
+.lead {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--foreground);
+  max-width: 980px;
+  letter-spacing: -0.15px;
+}
+
+.leadA {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+
+.leadB {
+  color: var(--foreground);
+  font-weight: 600;
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    color-mix(in srgb, var(--accent) 55%, var(--cyan))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 8px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--pink), var(--accent));
+  opacity: 0.65;
+}
+
+.cardLabel {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.cardTrigger {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+
+.cardImpact {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--foreground);
+}
+
+.cardDefendBlock {
+  margin: auto 0 0 0;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cardDefendLabel {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+
+.cardDefend {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+@keyframes scenariosFadeDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scenariosFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scenariosFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+:global(.slide.active) .eyebrow,
+:global(.slide.active) .title,
+:global(.slide.active) .leadA,
+:global(.slide.active) .leadB,
+:global(.slide.active) .card {
+  opacity: 0;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:global(.slide.active) .eyebrow { animation: scenariosFadeIn 0.45s 0.05s forwards; }
+:global(.slide.active) .title   { animation: scenariosFadeDown 0.55s 0.12s forwards; }
+:global(.slide.active) .leadA   { animation: scenariosFadeIn 0.5s 0.32s forwards; }
+:global(.slide.active) .leadB   { animation: scenariosFadeIn 0.55s 0.6s forwards; }
+
+:global(.slide.active) .card    { animation: scenariosFadeUp 0.55s forwards; }
+:global(.slide.active) .card:nth-child(1) { animation-delay: 0.80s; }
+:global(.slide.active) .card:nth-child(2) { animation-delay: 0.95s; }
+:global(.slide.active) .card:nth-child(3) { animation-delay: 1.10s; }
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.slide.active) .eyebrow,
+  :global(.slide.active) .title,
+  :global(.slide.active) .leadA,
+  :global(.slide.active) .leadB,
+  :global(.slide.active) .card {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

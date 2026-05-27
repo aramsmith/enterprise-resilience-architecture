@@ -1,0 +1,354 @@
+.identityResilience {
+  background: var(--background);
+  padding: 0 0 44px 0;
+}
+
+.orb1 {
+  width: 500px;
+  height: 500px;
+  top: -150px;
+  right: -120px;
+  background: radial-gradient(
+    circle at 40% 40%,
+    var(--accent),
+    color-mix(in srgb, var(--cyan) 28%, transparent) 55%,
+    transparent 75%
+  );
+}
+
+.orb2 {
+  width: 360px;
+  height: 360px;
+  bottom: -70px;
+  left: -50px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--purple-deep),
+    color-mix(in srgb, var(--purple-deep) 28%, transparent) 60%,
+    transparent 78%
+  );
+}
+
+.body {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  gap: 16px;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 26px;
+  align-items: center;
+}
+
+.headText {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.76rem;
+  color: var(--accent);
+}
+
+.title {
+  margin: 0;
+  max-width: 760px;
+  font-size: 2.25rem;
+  line-height: 1.12;
+  color: var(--foreground);
+  letter-spacing: -0.6px;
+}
+
+.lead {
+  margin: 0;
+  max-width: 780px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.leadA {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+
+.leadB {
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 600;
+}
+
+.boxStage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.box {
+  width: 300px;
+  height: 230px;
+  filter: drop-shadow(0 20px 38px color-mix(in srgb, var(--accent) 24%, transparent))
+          drop-shadow(0 10px 24px color-mix(in srgb, #ff6b6b 18%, transparent));
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 124px;
+  grid-column: span 2;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--surface-overlay) 64%, var(--secondary)) 0%,
+    var(--secondary) 100%
+  );
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 16px 16px 14px;
+}
+
+.card:nth-child(4),
+.card:nth-child(5) {
+  grid-column: span 3;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green), var(--accent), var(--cyan));
+  opacity: 0.78;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  right: -36px;
+  bottom: -42px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--green) 16%, transparent);
+}
+
+.cardLabel {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 8px 0;
+  color: var(--green);
+  font-size: 1.06rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.cardBullets {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+
+.bullet {
+  position: relative;
+  padding-left: 14px;
+  color: color-mix(in srgb, var(--foreground) 88%, transparent);
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.bullet::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--green);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--green) 60%, transparent);
+}
+
+.cardBody {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: color-mix(in srgb, var(--foreground) 88%, transparent);
+  font-size: 0.96rem;
+  line-height: 1.42;
+}
+
+.callout {
+  margin-top: 2px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--border));
+  border-radius: 16px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent) 18%, var(--secondary)) 0%,
+    color-mix(in srgb, var(--purple-deep) 26%, var(--secondary)) 100%
+  );
+  padding: 18px 24px;
+}
+
+.callout::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--accent), var(--green));
+}
+
+.calloutText {
+  margin: 0;
+  text-align: center;
+  font-size: 1.32rem;
+  line-height: 1.3;
+  letter-spacing: -0.3px;
+}
+
+.calloutA {
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+
+.calloutB {
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+}
+
+@keyframes idFadeDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes idFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes idFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes boxIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes haloIdPulse {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 1; }
+}
+
+@keyframes hexPulse {
+  0%, 100% { filter: drop-shadow(0 0 0 transparent); }
+  50%      { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 65%, transparent)); }
+}
+
+@keyframes ledBlink {
+  0%, 70%, 100% { opacity: 0.35; }
+  75%, 85%      { opacity: 1; }
+}
+
+@keyframes ledSteady {
+  0%, 100% { opacity: 0.5; }
+  50%      { opacity: 1; }
+}
+
+/* Crack animation: draw each segment, hold, then fade out */
+@keyframes crackDraw {
+  0%   { opacity: 0; stroke-dashoffset: 100; }
+  10%  { opacity: 1; }
+  40%  { stroke-dashoffset: 0; opacity: 1; }
+  85%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+:global(.slide.active) .eyebrow,
+:global(.slide.active) .title,
+:global(.slide.active) .lead,
+:global(.slide.active) .box,
+:global(.slide.active) .card,
+:global(.slide.active) .callout {
+  opacity: 0;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:global(.slide.active) .eyebrow { animation: idFadeIn 0.45s 0.05s forwards; }
+:global(.slide.active) .title   { animation: idFadeDown 0.55s 0.12s forwards; }
+:global(.slide.active) .lead    { animation: idFadeIn 0.5s 0.30s forwards; }
+
+:global(.slide.active) .box     { animation: boxIn 0.6s 0.40s forwards; }
+:global(.slide.active) .haloId  { animation: haloIdPulse 4s 1s ease-in-out infinite; }
+:global(.slide.active) .hex     { animation: hexPulse 3.6s 1.2s ease-in-out infinite; transform-origin: 140px 117px; }
+:global(.slide.active) .ledA    { animation: ledBlink 2.4s 1s ease-in-out infinite; }
+:global(.slide.active) .ledB    { animation: ledSteady 3s 1s ease-in-out infinite; }
+
+:global(.slide.active) .crack {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: crackDraw 8s ease-out infinite;
+}
+:global(.slide.active) .crackA { animation-delay: 1.8s; }
+:global(.slide.active) .crackB { animation-delay: 2.3s; }
+:global(.slide.active) .crackC { animation-delay: 2.5s; }
+:global(.slide.active) .crackD { animation-delay: 2.8s; }
+:global(.slide.active) .crackE { animation-delay: 3.0s; }
+
+:global(.slide.active) .card    { animation: idFadeUp 0.5s forwards; }
+:global(.slide.active) .card:nth-child(1) { animation-delay: 0.56s; }
+:global(.slide.active) .card:nth-child(2) { animation-delay: 0.66s; }
+:global(.slide.active) .card:nth-child(3) { animation-delay: 0.76s; }
+:global(.slide.active) .card:nth-child(4) { animation-delay: 0.86s; }
+:global(.slide.active) .card:nth-child(5) { animation-delay: 0.96s; }
+
+:global(.slide.active) .callout { animation: idFadeUp 0.5s 1.10s forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.slide.active) .eyebrow,
+  :global(.slide.active) .title,
+  :global(.slide.active) .lead,
+  :global(.slide.active) .box,
+  :global(.slide.active) .card,
+  :global(.slide.active) .callout,
+  :global(.slide.active) .haloId,
+  :global(.slide.active) .hex,
+  :global(.slide.active) .crack,
+  :global(.slide.active) .ledA,
+  :global(.slide.active) .ledB {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

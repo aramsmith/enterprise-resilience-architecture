@@ -1,0 +1,254 @@
+.mirp {
+  background: var(--background);
+  padding: 0 0 44px 0;
+}
+
+.orb1 {
+  width: 500px;
+  height: 500px;
+  top: -150px;
+  right: -110px;
+  background: radial-gradient(
+    circle at 40% 40%,
+    var(--accent),
+    color-mix(in srgb, var(--cyan) 26%, transparent) 55%,
+    transparent 76%
+  );
+}
+
+.orb2 {
+  width: 340px;
+  height: 340px;
+  bottom: -70px;
+  left: -50px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--purple-deep),
+    color-mix(in srgb, var(--purple-deep) 28%, transparent) 60%,
+    transparent 78%
+  );
+}
+
+.body {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  gap: 16px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.76rem;
+  color: var(--accent);
+  margin: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 2.25rem;
+  line-height: 1.12;
+  color: var(--foreground);
+  letter-spacing: -0.5px;
+}
+
+.lead {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.48;
+  color: var(--muted-foreground);
+  max-width: 900px;
+}
+
+.objectives {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.objectiveCard {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface-overlay) 82%, transparent), var(--secondary));
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 17px 16px 15px;
+  min-width: 0;
+  display: grid;
+  gap: 7px;
+}
+
+.objectiveCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--pink), var(--accent));
+  opacity: 0.66;
+}
+
+.acronym {
+  display: block;
+  color: var(--foreground);
+  font-size: 2rem;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.expansion {
+  display: block;
+  min-height: 2.1em;
+  color: var(--accent);
+  font-size: 0.68rem;
+  line-height: 1.28;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.definition {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 0.88rem;
+  line-height: 1.38;
+}
+
+.units {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 2px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  color: var(--muted-foreground);
+  font-size: 0.68rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mirpSection {
+  display: grid;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.sectionLabel {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.stepCard {
+  position: relative;
+  overflow: hidden;
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 14px 14px 13px;
+  min-width: 0;
+  display: grid;
+  gap: 7px;
+  align-content: start;
+}
+
+.stepCard::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--green));
+  opacity: 0.58;
+}
+
+.stepNumber {
+  color: color-mix(in srgb, var(--accent) 78%, var(--foreground));
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.stepLabel {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 0.95rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.stepDescription {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+  line-height: 1.42;
+}
+
+@keyframes mirpFadeDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mirpFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mirpFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+:global(.slide.active) .eyebrow,
+:global(.slide.active) .title,
+:global(.slide.active) .lead,
+:global(.slide.active) .objectiveCard,
+:global(.slide.active) .sectionLabel,
+:global(.slide.active) .stepCard {
+  opacity: 0;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:global(.slide.active) .eyebrow      { animation: mirpFadeIn 0.45s 0.05s forwards; }
+:global(.slide.active) .title        { animation: mirpFadeDown 0.55s 0.12s forwards; }
+:global(.slide.active) .lead         { animation: mirpFadeIn 0.5s 0.28s forwards; }
+:global(.slide.active) .sectionLabel { animation: mirpFadeIn 0.42s 0.78s forwards; }
+
+:global(.slide.active) .objectiveCard { animation: mirpFadeUp 0.5s forwards; }
+:global(.slide.active) .objectiveCard:nth-child(1) { animation-delay: 0.42s; }
+:global(.slide.active) .objectiveCard:nth-child(2) { animation-delay: 0.52s; }
+:global(.slide.active) .objectiveCard:nth-child(3) { animation-delay: 0.62s; }
+:global(.slide.active) .objectiveCard:nth-child(4) { animation-delay: 0.72s; }
+
+:global(.slide.active) .stepCard { animation: mirpFadeUp 0.46s forwards; }
+:global(.slide.active) .stepCard:nth-child(1) { animation-delay: 0.90s; }
+:global(.slide.active) .stepCard:nth-child(2) { animation-delay: 1.00s; }
+:global(.slide.active) .stepCard:nth-child(3) { animation-delay: 1.10s; }
+:global(.slide.active) .stepCard:nth-child(4) { animation-delay: 1.20s; }
+:global(.slide.active) .stepCard:nth-child(5) { animation-delay: 1.30s; }
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.slide.active) .eyebrow,
+  :global(.slide.active) .title,
+  :global(.slide.active) .lead,
+  :global(.slide.active) .objectiveCard,
+  :global(.slide.active) .sectionLabel,
+  :global(.slide.active) .stepCard {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,298 @@
+.waf {
+  background: var(--background);
+  padding: 0 0 44px 0;
+}
+
+.orb1 {
+  width: 480px;
+  height: 480px;
+  top: -140px;
+  right: -100px;
+  background: radial-gradient(
+    circle at 40% 40%,
+    var(--accent),
+    color-mix(in srgb, var(--cyan) 28%, transparent) 55%,
+    transparent 75%
+  );
+}
+
+.orb2 {
+  width: 340px;
+  height: 340px;
+  bottom: -60px;
+  left: -60px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--purple-deep),
+    color-mix(in srgb, var(--purple-deep) 26%, transparent) 60%,
+    transparent 78%
+  );
+}
+
+.body {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  gap: 18px;
+}
+
+.header {
+  display: grid;
+  gap: 8px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  color: var(--accent);
+  margin: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 2.3rem;
+  line-height: 1.12;
+  color: var(--foreground);
+  letter-spacing: -0.5px;
+  max-width: 980px;
+}
+
+.lead {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  max-width: 980px;
+}
+
+.leadA {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+
+.leadB {
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 600;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 26px;
+  align-items: center;
+}
+
+.heroFrame {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.heroFrame::before {
+  content: '';
+  position: absolute;
+  inset: -10% -8%;
+  background: radial-gradient(
+    circle at 50% 55%,
+    color-mix(in srgb, var(--accent) 22%, transparent) 0%,
+    transparent 70%
+  );
+  filter: blur(20px);
+  z-index: -1;
+}
+
+.hero {
+  width: 260px;
+  height: auto;
+  filter: drop-shadow(0 18px 36px color-mix(in srgb, var(--accent) 28%, transparent));
+}
+
+.pillarGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pillarCard {
+  min-width: 0;
+}
+
+.pillarInner {
+  position: relative;
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px 12px 18px;
+  display: grid;
+  gap: 5px;
+  overflow: hidden;
+}
+
+.pillarInner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: var(--accent);
+}
+
+.pillarInner.accent_accent::before { background: var(--accent); }
+.pillarInner.accent_cyan::before { background: var(--cyan); }
+.pillarInner.accent_green::before { background: var(--green); }
+.pillarInner.accent_purple::before { background: var(--purple-deep); }
+.pillarInner.accent_pink::before { background: var(--pink); }
+
+.pillarHead {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.pillarDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 60%, transparent);
+  flex-shrink: 0;
+}
+
+.accent_accent .pillarDot {
+  background: var(--accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.accent_cyan .pillarDot {
+  background: var(--cyan);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--cyan) 60%, transparent);
+}
+.accent_green .pillarDot {
+  background: var(--green);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--green) 60%, transparent);
+}
+.accent_purple .pillarDot {
+  background: var(--purple-deep);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--purple-deep) 60%, transparent);
+}
+.accent_pink .pillarDot {
+  background: var(--pink);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--pink) 60%, transparent);
+}
+
+.pillarLabel {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.1px;
+}
+
+.pillarBody {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+  line-height: 1.42;
+}
+
+.reviewCallout {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  background: var(--surface-overlay);
+  border: 1px solid color-mix(in srgb, var(--cyan) 35%, var(--border));
+  border-radius: 14px;
+  padding: 12px 18px;
+}
+
+.calloutLabel {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.76rem;
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.calloutBody {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+@keyframes wafFadeDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wafFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wafFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes wafHeroIn {
+  from { opacity: 0; transform: scale(0.88) translateY(-115px); }
+  to   { opacity: 1; transform: scale(1) translateY(-130px); }
+}
+
+@keyframes wafHeroWeave {
+  0%   { transform: translateY(-130px); }
+  50%  { transform: translateY(130px); }
+  100% { transform: translateY(-130px); }
+}
+
+:global(.slide.active) .eyebrow,
+:global(.slide.active) .title,
+:global(.slide.active) .lead,
+:global(.slide.active) .hero,
+:global(.slide.active) .pillarCard,
+:global(.slide.active) .reviewCallout {
+  opacity: 0;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:global(.slide.active) .eyebrow { animation: wafFadeIn 0.45s 0.05s forwards; }
+:global(.slide.active) .title { animation: wafFadeDown 0.55s 0.12s forwards; }
+:global(.slide.active) .lead { animation: wafFadeIn 0.5s 0.28s forwards; }
+
+:global(.slide.active) .hero {
+  animation:
+    wafHeroIn 0.7s 0.42s forwards,
+    wafHeroWeave 20s 1.15s ease-in-out infinite;
+}
+
+:global(.slide.active) .pillarCard { animation: wafFadeUp 0.45s forwards; }
+:global(.slide.active) .pillarCard:nth-child(1) { animation-delay: 0.58s; }
+:global(.slide.active) .pillarCard:nth-child(2) { animation-delay: 0.68s; }
+:global(.slide.active) .pillarCard:nth-child(3) { animation-delay: 0.78s; }
+:global(.slide.active) .pillarCard:nth-child(4) { animation-delay: 0.88s; }
+:global(.slide.active) .pillarCard:nth-child(5) { animation-delay: 0.98s; }
+
+:global(.slide.active) .reviewCallout { animation: wafFadeUp 0.5s 1.18s forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.slide.active) .eyebrow,
+  :global(.slide.active) .title,
+  :global(.slide.active) .lead,
+  :global(.slide.active) .hero,
+  :global(.slide.active) .pillarCard,
+  :global(.slide.active) .reviewCallout {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

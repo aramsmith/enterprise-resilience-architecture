@@ -1,0 +1,578 @@
+.geographies {
+  background: var(--background);
+  padding: 0 0 44px 0;
+}
+
+.orb1 {
+  width: 500px;
+  height: 500px;
+  top: -150px;
+  right: -120px;
+  background: radial-gradient(
+    circle at 40% 40%,
+    var(--accent),
+    color-mix(in srgb, var(--cyan) 26%, transparent) 55%,
+    transparent 75%
+  );
+}
+
+.orb2 {
+  width: 360px;
+  height: 360px;
+  bottom: -80px;
+  left: -80px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--purple-deep),
+    color-mix(in srgb, var(--purple-deep) 26%, transparent) 60%,
+    transparent 78%
+  );
+}
+
+.body {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.78fr) minmax(640px, 1.72fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.copy {
+  display: grid;
+  gap: 18px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  color: var(--accent);
+  margin: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 2.35rem;
+  line-height: 1.12;
+  color: var(--foreground);
+  letter-spacing: -0.5px;
+}
+
+.lead {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+
+.takeaway {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 13%, var(--secondary)) 0%,
+    var(--secondary) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--border));
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: grid;
+  gap: 7px;
+}
+
+.takeaway::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  opacity: 0.72;
+}
+
+.takeawayLabel {
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.takeawayText {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.takeawayIntro {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.takeawayList {
+  margin: 4px 0 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 7px;
+}
+
+.takeawayBullet {
+  position: relative;
+  padding-left: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  row-gap: 2px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.takeawayBullet::before {
+  content: '';
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.takeawayBulletLabel {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.takeawayBulletText {
+  color: var(--foreground);
+}
+
+.statsRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.statCard {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--accent) 12%, var(--surface-overlay)) 0%,
+    var(--surface-overlay) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.statCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  opacity: 0.7;
+}
+
+.statNumber {
+  display: block;
+  color: var(--foreground);
+  font-size: 1.35rem;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.statLabel {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 0.68rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.globe {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.globeFrame {
+  width: 124px;
+  height: 124px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  filter:
+    drop-shadow(0 0 22px color-mix(in srgb, var(--accent) 50%, transparent))
+    drop-shadow(0 0 12px color-mix(in srgb, var(--cyan) 38%, transparent));
+}
+
+.globeCaption {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.66rem;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  max-width: 130px;
+}
+
+@keyframes geoGlobeIn {
+  from { opacity: 0; transform: scale(0.82); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+:global(.slide.active) .globeFrame {
+  animation: geoGlobeIn 0.7s 0.5s both;
+}
+
+:global(.slide.active) .globeCaption {
+  opacity: 0;
+  animation: geoFadeIn 0.5s 0.9s forwards;
+}
+
+.schematic {
+  min-width: 0;
+}
+
+.geographyBox {
+  position: relative;
+  overflow: hidden;
+  min-height: 560px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--green) 12%, var(--secondary)) 0%,
+    var(--secondary) 54%,
+    color-mix(in srgb, var(--purple-deep) 14%, var(--secondary)) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--green) 36%, var(--border));
+  border-radius: 26px;
+  padding: 26px;
+  box-shadow: 0 26px 70px color-mix(in srgb, var(--background) 70%, transparent);
+}
+
+.geographyBox::before {
+  content: '';
+  position: absolute;
+  inset: 18px;
+  border: 1px dashed color-mix(in srgb, var(--accent) 42%, transparent);
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.layerHeader,
+.regionShellHeader {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.layerLabel {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.layerExample {
+  color: var(--foreground);
+  font-size: 1.35rem;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.layerDescription,
+.layerDescriptionShort {
+  position: relative;
+  z-index: 1;
+  color: var(--muted-foreground);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.layerDescription {
+  margin: 10px 0 18px 0;
+  max-width: 620px;
+}
+
+.layerDescriptionShort {
+  text-align: right;
+  max-width: 320px;
+}
+
+.regionShell {
+  position: relative;
+  z-index: 1;
+  background: color-mix(in srgb, var(--background) 20%, var(--surface-overlay));
+  border: 1px solid color-mix(in srgb, var(--cyan) 34%, var(--border));
+  border-radius: 20px;
+  padding: 22px;
+}
+
+.regionGrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 18px;
+}
+
+.regionCard {
+  position: relative;
+  overflow: hidden;
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 18px 18px 18px;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.regionCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--pink), var(--accent));
+  opacity: 0.66;
+}
+
+.regionName {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 1.2rem;
+  line-height: 1.15;
+  letter-spacing: -0.2px;
+}
+
+.regionRole {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.zoneSection {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  display: grid;
+  gap: 8px;
+}
+
+.zoneSectionLabel {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.7rem;
+  color: var(--muted-foreground);
+  font-weight: 600;
+}
+
+.zoneGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.zone {
+  min-height: 64px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--foreground);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 13%, var(--surface-overlay)) 0%,
+    var(--surface-overlay) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  border-radius: 12px;
+  font-size: 0.85rem;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.zoneNote {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.pairCallout {
+  position: relative;
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 18px;
+  background: color-mix(in srgb, var(--background) 35%, var(--secondary));
+  border: 1px solid color-mix(in srgb, var(--accent) 44%, var(--border));
+  border-radius: 14px;
+  padding: 14px 20px;
+  box-shadow: 0 12px 34px color-mix(in srgb, var(--background) 60%, transparent);
+}
+
+.pairMode {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pairDivider {
+  width: 1px;
+  height: 38px;
+  background: color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+
+.pairArrow {
+  color: var(--accent);
+  font-size: 1.5rem;
+  line-height: 1;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.pairText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pairLabel {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.pairDescription {
+  color: var(--foreground);
+  font-size: 0.85rem;
+  line-height: 1.25;
+}
+
+.legend {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.legend span {
+  color: var(--accent);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface-overlay));
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+@keyframes geoFadeDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes geoFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes geoFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+:global(.slide.active) .eyebrow,
+:global(.slide.active) .title,
+:global(.slide.active) .lead,
+:global(.slide.active) .takeaway,
+:global(.slide.active) .statCard,
+:global(.slide.active) .geographyBox,
+:global(.slide.active) .regionCard,
+:global(.slide.active) .pairCallout,
+:global(.slide.active) .legend span {
+  opacity: 0;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:global(.slide.active) .eyebrow      { animation: geoFadeIn 0.45s 0.05s forwards; }
+:global(.slide.active) .title        { animation: geoFadeDown 0.55s 0.12s forwards; }
+:global(.slide.active) .lead         { animation: geoFadeIn 0.5s 0.30s forwards; }
+:global(.slide.active) .takeaway     { animation: geoFadeUp 0.55s 0.44s forwards; }
+:global(.slide.active) .statCard     { animation: geoFadeUp 0.45s forwards; }
+:global(.slide.active) .statCard:nth-child(1) { animation-delay: 0.62s; }
+:global(.slide.active) .statCard:nth-child(2) { animation-delay: 0.72s; }
+:global(.slide.active) .statCard:nth-child(3) { animation-delay: 0.82s; }
+:global(.slide.active) .statCard:nth-child(4) { animation-delay: 0.92s; }
+:global(.slide.active) .geographyBox { animation: geoFadeUp 0.65s 0.24s forwards; }
+:global(.slide.active) .pairCallout  { animation: geoFadeUp 0.5s 0.92s forwards; }
+:global(.slide.active) .regionCard   { animation: geoFadeUp 0.55s forwards; }
+:global(.slide.active) .regionCard:nth-child(1) { animation-delay: 0.86s; }
+:global(.slide.active) .regionCard:nth-child(2) { animation-delay: 1.00s; }
+:global(.slide.active) .legend span  { animation: geoFadeIn 0.45s forwards; }
+:global(.slide.active) .legend span:nth-child(1) { animation-delay: 1.14s; }
+:global(.slide.active) .legend span:nth-child(2) { animation-delay: 1.24s; }
+:global(.slide.active) .legend span:nth-child(3) { animation-delay: 1.34s; }
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.slide.active) .eyebrow,
+  :global(.slide.active) .title,
+  :global(.slide.active) .lead,
+  :global(.slide.active) .takeaway,
+  :global(.slide.active) .statCard,
+  :global(.slide.active) .geographyBox,
+  :global(.slide.active) .regionCard,
+  :global(.slide.active) .pairCallout,
+  :global(.slide.active) .legend span,
+  :global(.slide.active) .globeFrame,
+  :global(.slide.active) .globeCaption {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

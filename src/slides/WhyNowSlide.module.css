@@ -1,0 +1,247 @@
+.whyNow {
+  background: var(--background);
+  padding: 0 0 44px 0;
+}
+
+.orb1 {
+  width: 480px;
+  height: 480px;
+  top: -140px;
+  right: -100px;
+  background: radial-gradient(
+    circle at 40% 40%,
+    var(--pink),
+    color-mix(in srgb, var(--accent) 28%, transparent) 55%,
+    transparent 75%
+  );
+}
+
+.orb2 {
+  width: 340px;
+  height: 340px;
+  bottom: -60px;
+  left: -40px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--purple-deep),
+    color-mix(in srgb, var(--purple-deep) 26%, transparent) 60%,
+    transparent 78%
+  );
+}
+
+.body {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  color: var(--accent);
+  margin: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 2.6rem;
+  line-height: 1.12;
+  color: var(--foreground);
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 1.7rem;
+  line-height: 1.32;
+  font-weight: 500;
+  color: var(--foreground);
+  max-width: 980px;
+  letter-spacing: -0.2px;
+}
+
+.subtitleA {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+
+.subtitleB {
+  position: relative;
+  color: var(--foreground);
+  font-weight: 600;
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    color-mix(in srgb, var(--accent) 55%, var(--cyan))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitleB::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    color-mix(in srgb, var(--accent) 55%, var(--cyan))
+  );
+  transform: scaleX(0);
+  transform-origin: left center;
+  border-radius: 2px;
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 16px;
+  max-width: 980px;
+}
+
+.point {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 20px 24px 20px 22px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--secondary) 92%, var(--accent) 8%),
+    var(--secondary) 60%
+  );
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  border-left: 3px solid var(--accent);
+  min-width: 0;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.point:hover {
+  transform: translateX(4px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.pointNum {
+  flex: 0 0 auto;
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  padding-top: 2px;
+  min-width: 28px;
+}
+
+.pointBody {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+@keyframes whyNowFadeDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes whyNowFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes whyNowFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes whyNowSlideIn {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes whyNowNumPulse {
+  0%   { opacity: 0; transform: scale(0.6); }
+  60%  { opacity: 1; transform: scale(1.15); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes whyNowSubBReveal {
+  from { opacity: 0; transform: translateY(8px); filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes whyNowUnderlineDraw {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+:global(.slide.active) .eyebrow,
+:global(.slide.active) .title,
+:global(.slide.active) .subtitleA,
+:global(.slide.active) .subtitleB,
+:global(.slide.active) .point,
+:global(.slide.active) .pointNum {
+  opacity: 0;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:global(.slide.active) .eyebrow {
+  animation: whyNowFadeIn 0.45s 0.05s forwards;
+}
+
+:global(.slide.active) .title {
+  animation: whyNowFadeDown 0.55s 0.12s forwards;
+}
+
+:global(.slide.active) .subtitleA {
+  animation: whyNowFadeIn 0.55s 0.32s forwards;
+}
+
+:global(.slide.active) .subtitleB {
+  animation: whyNowSubBReveal 0.7s 0.78s forwards;
+}
+
+:global(.slide.active) .subtitleB::after {
+  animation: whyNowUnderlineDraw 0.7s 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+:global(.slide.active) .point {
+  animation: whyNowSlideIn 0.6s forwards;
+}
+
+:global(.slide.active) .point:nth-child(1) { animation-delay: 1.10s; }
+:global(.slide.active) .point:nth-child(2) { animation-delay: 1.30s; }
+:global(.slide.active) .point:nth-child(3) { animation-delay: 1.50s; }
+
+:global(.slide.active) .point:nth-child(1) .pointNum { animation: whyNowNumPulse 0.5s 1.30s forwards; }
+:global(.slide.active) .point:nth-child(2) .pointNum { animation: whyNowNumPulse 0.5s 1.50s forwards; }
+:global(.slide.active) .point:nth-child(3) .pointNum { animation: whyNowNumPulse 0.5s 1.70s forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.slide.active) .eyebrow,
+  :global(.slide.active) .title,
+  :global(.slide.active) .subtitleA,
+  :global(.slide.active) .subtitleB,
+  :global(.slide.active) .point,
+  :global(.slide.active) .pointNum {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  :global(.slide.active) .subtitleB::after {
+    animation: none;
+    transform: scaleX(1);
+  }
+}

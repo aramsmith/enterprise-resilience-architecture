@@ -1,0 +1,347 @@
+.closing {
+  background: var(--background);
+  padding: 0 0 44px 0;
+}
+
+.orb1 {
+  width: 520px;
+  height: 520px;
+  top: -150px;
+  right: -120px;
+  background: radial-gradient(
+    circle at 40% 40%,
+    var(--accent),
+    color-mix(in srgb, var(--cyan) 26%, transparent) 55%,
+    transparent 76%
+  );
+}
+
+.orb2 {
+  width: 360px;
+  height: 360px;
+  bottom: -70px;
+  left: -70px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--purple-deep),
+    color-mix(in srgb, var(--pink) 18%, transparent) 58%,
+    transparent 78%
+  );
+}
+
+.body {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  gap: 18px;
+}
+
+/* ── hero ────────────────────────────────────────── */
+
+.hero {
+  display: grid;
+  gap: 10px;
+  max-width: 1000px;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.0rem, 3.2vw, 3.05rem);
+  line-height: 1.05;
+  color: var(--foreground);
+  letter-spacing: -0.06em;
+  max-width: 1000px;
+}
+
+.lead {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  max-width: 920px;
+}
+
+.leadA {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+
+.leadB {
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 600;
+}
+
+/* ── journey illustration ────────────────────────── */
+
+.journey {
+  width: 100%;
+  height: 140px;
+  display: block;
+  margin: 4px 0 2px;
+}
+
+.journeyHalo {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pulse {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 70%, transparent));
+}
+
+.node circle:first-child {
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 35%, transparent));
+}
+
+/* ── cards ───────────────────────────────────────── */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 180px;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent 42%),
+    var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px 22px;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green), var(--accent), var(--cyan));
+  opacity: 0.78;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  right: -50px;
+  bottom: -60px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--green) 18%, transparent), transparent 70%);
+  pointer-events: none;
+}
+
+.cardNumber {
+  color: color-mix(in srgb, var(--accent) 78%, var(--foreground));
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  font-weight: 800;
+}
+
+.cardTitle {
+  margin: 0;
+  color: var(--green);
+  font-size: 1.08rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+.cardBullets {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.bullet {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.92rem;
+  line-height: 1.42;
+  color: color-mix(in srgb, var(--foreground) 88%, transparent);
+}
+
+.bullet::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--green) 55%, transparent);
+}
+
+/* ── CTA stripe ──────────────────────────────────── */
+
+.ctaStripe {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.36fr) 1fr;
+  grid-template-areas:
+    "eye  steps"
+    "lead steps";
+  align-items: center;
+  gap: 4px 22px;
+  padding: 18px 22px;
+  background: var(--surface-overlay);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+  border-left: 4px solid;
+  border-image: linear-gradient(180deg, var(--green), var(--accent), var(--cyan)) 1;
+  border-radius: 18px;
+}
+
+.ctaEyebrow {
+  grid-area: eye;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.74rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.ctaLead {
+  grid-area: lead;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.nextSteps {
+  grid-area: steps;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.ctaA {
+  color: var(--muted-foreground);
+  font-weight: 500;
+  margin-right: 2px;
+}
+
+.ctaB {
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+}
+
+.nextStep {
+  min-width: 0;
+  display: grid;
+  align-items: center;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--secondary) 82%, transparent);
+}
+
+.nextStepText {
+  color: var(--foreground);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+/* ── animations ──────────────────────────────────── */
+
+@keyframes closingFadeDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes closingFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes closingFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes journeyHaloPulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50%      { opacity: 0.85; transform: scale(1.04); }
+}
+
+@keyframes nodePulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.18); }
+}
+
+:global(.slide.active) .eyebrow,
+:global(.slide.active) .title,
+:global(.slide.active) .lead,
+:global(.slide.active) .journey,
+:global(.slide.active) .card,
+:global(.slide.active) .ctaStripe {
+  opacity: 0;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:global(.slide.active) .eyebrow { animation: closingFadeIn 0.45s 0.05s forwards; }
+:global(.slide.active) .title   { animation: closingFadeDown 0.55s 0.12s forwards; }
+:global(.slide.active) .lead    { animation: closingFadeIn 0.5s 0.30s forwards; }
+:global(.slide.active) .journey { animation: closingFadeIn 0.55s 0.42s forwards; }
+
+:global(.slide.active) .journeyHalo {
+  animation: journeyHaloPulse 4s 1s ease-in-out infinite;
+}
+
+:global(.slide.active) .node circle:nth-child(2) {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodePulse 2.6s ease-in-out infinite;
+}
+:global(.slide.active) .node0 circle:nth-child(2) { animation-delay: 0s; }
+:global(.slide.active) .node1 circle:nth-child(2) { animation-delay: 0.9s; }
+:global(.slide.active) .node2 circle:nth-child(2) { animation-delay: 1.8s; }
+
+:global(.slide.active) .card    { animation: closingFadeUp 0.55s forwards; }
+:global(.slide.active) .card:nth-child(1) { animation-delay: 0.62s; }
+:global(.slide.active) .card:nth-child(2) { animation-delay: 0.72s; }
+:global(.slide.active) .card:nth-child(3) { animation-delay: 0.82s; }
+
+:global(.slide.active) .ctaStripe { animation: closingFadeUp 0.55s 1.05s forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.slide.active) .eyebrow,
+  :global(.slide.active) .title,
+  :global(.slide.active) .lead,
+  :global(.slide.active) .journey,
+  :global(.slide.active) .journeyHalo,
+  :global(.slide.active) .pulse,
+  :global(.slide.active) .node circle:nth-child(2),
+  :global(.slide.active) .card,
+  :global(.slide.active) .ctaStripe {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

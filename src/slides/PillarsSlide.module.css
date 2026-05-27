@@ -1,0 +1,260 @@
+.pillars {
+  background: var(--background);
+  padding: 0 0 44px 0;
+}
+
+.orb1 {
+  width: 480px;
+  height: 480px;
+  top: -140px;
+  right: -100px;
+  background: radial-gradient(
+    circle at 40% 40%,
+    var(--accent),
+    color-mix(in srgb, var(--cyan) 26%, transparent) 55%,
+    transparent 75%
+  );
+}
+
+.orb2 {
+  width: 340px;
+  height: 340px;
+  bottom: -60px;
+  left: -40px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--purple-deep),
+    color-mix(in srgb, var(--purple-deep) 26%, transparent) 60%,
+    transparent 78%
+  );
+}
+
+.body {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  color: var(--accent);
+  margin: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 2.3rem;
+  line-height: 1.15;
+  color: var(--foreground);
+  letter-spacing: -0.5px;
+}
+
+.lead {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.42;
+  font-weight: 500;
+  color: var(--foreground);
+  max-width: 1000px;
+  letter-spacing: -0.15px;
+}
+
+.leadA {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+
+.leadB {
+  color: var(--foreground);
+  font-weight: 600;
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    color-mix(in srgb, var(--accent) 55%, var(--cyan))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.govern {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 14%, var(--secondary)) 0%,
+    var(--secondary) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+  border-radius: 16px;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.govern::before {
+  content: '01';
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--accent) 45%, transparent);
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.governLabel {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.governBody {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  max-width: 90%;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 18px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--pink), var(--accent));
+  opacity: 0.6;
+}
+
+.cardIndex {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--muted-foreground);
+  opacity: 0.7;
+}
+
+.cardLabel {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.cardBody {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 1.05rem;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.cardPracticesBlock {
+  margin: auto 0 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cardPracticesLabel {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+
+.cardPractices {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+@keyframes pillarsFadeDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pillarsFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pillarsFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+:global(.slide.active) .eyebrow,
+:global(.slide.active) .title,
+:global(.slide.active) .leadA,
+:global(.slide.active) .leadB,
+:global(.slide.active) .govern,
+:global(.slide.active) .card {
+  opacity: 0;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:global(.slide.active) .eyebrow { animation: pillarsFadeIn 0.45s 0.05s forwards; }
+:global(.slide.active) .title   { animation: pillarsFadeDown 0.55s 0.12s forwards; }
+:global(.slide.active) .leadA   { animation: pillarsFadeIn 0.5s 0.30s forwards; }
+:global(.slide.active) .leadB   { animation: pillarsFadeIn 0.55s 0.60s forwards; }
+:global(.slide.active) .govern  { animation: pillarsFadeUp 0.55s 0.85s forwards; }
+
+:global(.slide.active) .card    { animation: pillarsFadeUp 0.5s forwards; }
+:global(.slide.active) .card:nth-child(1) { animation-delay: 1.05s; }
+:global(.slide.active) .card:nth-child(2) { animation-delay: 1.18s; }
+:global(.slide.active) .card:nth-child(3) { animation-delay: 1.31s; }
+:global(.slide.active) .card:nth-child(4) { animation-delay: 1.44s; }
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.slide.active) .eyebrow,
+  :global(.slide.active) .title,
+  :global(.slide.active) .leadA,
+  :global(.slide.active) .leadB,
+  :global(.slide.active) .govern,
+  :global(.slide.active) .card {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

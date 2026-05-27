@@ -1,0 +1,333 @@
+.bccAsr {
+  background: var(--background);
+  padding: 0 0 44px 0;
+}
+
+.orb1 {
+  width: 500px;
+  height: 500px;
+  top: -150px;
+  right: -120px;
+  background: radial-gradient(
+    circle at 40% 40%,
+    var(--accent),
+    color-mix(in srgb, var(--cyan) 24%, transparent) 54%,
+    transparent 76%
+  );
+}
+
+.orb2 {
+  width: 360px;
+  height: 360px;
+  bottom: -80px;
+  left: -70px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--purple-deep),
+    color-mix(in srgb, var(--purple-deep) 28%, transparent) 60%,
+    transparent 78%
+  );
+}
+
+.body {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  gap: 16px;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 26px;
+  align-items: center;
+}
+
+.headText {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.76rem;
+  color: var(--accent);
+  margin: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 2.25rem;
+  line-height: 1.12;
+  color: var(--foreground);
+  letter-spacing: -0.6px;
+  max-width: 760px;
+}
+
+.lead {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  max-width: 780px;
+}
+
+.leadA {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+
+.leadB {
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 600;
+}
+
+.replStage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.repl {
+  width: 310px;
+  height: 228px;
+  filter: drop-shadow(0 18px 36px color-mix(in srgb, var(--accent) 24%, transparent));
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--surface-overlay) 64%, var(--secondary)) 0%,
+    var(--secondary) 100%
+  );
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 16px 15px 16px;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  grid-column: span 2;
+}
+
+.card:nth-child(4),
+.card:nth-child(5) {
+  grid-column: span 3;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green), var(--accent), var(--cyan));
+  opacity: 0.78;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  right: -36px;
+  bottom: -42px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--green) 16%, transparent);
+}
+
+.cardIndex {
+  position: relative;
+  z-index: 1;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: color-mix(in srgb, var(--accent) 68%, var(--muted-foreground));
+}
+
+.cardLabel {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: var(--green);
+  font-size: 1.06rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.cardMetric {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  width: fit-content;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--border));
+  border-radius: 999px;
+  padding: 4px 9px;
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface-overlay));
+  color: var(--accent);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+.cardBody {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: color-mix(in srgb, var(--foreground) 88%, transparent);
+  font-size: 0.96rem;
+  line-height: 1.42;
+}
+
+.callout {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 44%, var(--border));
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 13%, var(--surface-overlay)) 0%,
+    color-mix(in srgb, var(--green) 6%, var(--secondary)) 100%
+  );
+  padding: 14px 20px;
+}
+
+.callout::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--accent), var(--green));
+}
+
+.calloutText {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 0.98rem;
+  line-height: 1.35;
+  font-weight: 650;
+  letter-spacing: -0.1px;
+}
+
+@keyframes bccAsrFadeDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bccAsrFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bccAsrFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes replIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes haloAsrPulse {
+  0%, 100% { opacity: 0.7; }
+  50%      { opacity: 1; }
+}
+
+@keyframes packetFly {
+  0%   { cx: 116px; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { cx: 184px; opacity: 0; }
+}
+
+@keyframes vmPulse {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 1; }
+}
+
+@keyframes flowShift {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 1; }
+}
+
+:global(.slide.active) .eyebrow,
+:global(.slide.active) .title,
+:global(.slide.active) .lead,
+:global(.slide.active) .repl,
+:global(.slide.active) .card,
+:global(.slide.active) .callout {
+  opacity: 0;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:global(.slide.active) .eyebrow { animation: bccAsrFadeIn 0.45s 0.05s forwards; }
+:global(.slide.active) .title   { animation: bccAsrFadeDown 0.55s 0.12s forwards; }
+:global(.slide.active) .lead    { animation: bccAsrFadeIn 0.5s 0.30s forwards; }
+
+:global(.slide.active) .repl    { animation: replIn 0.6s 0.40s forwards; }
+
+:global(.slide.active) .haloAsr { animation: haloAsrPulse 4s 1s ease-in-out infinite; }
+:global(.slide.active) .flowBar { animation: flowShift 2.2s 1s ease-in-out infinite; }
+
+:global(.slide.active) .packet  {
+  animation: packetFly 1.8s linear infinite;
+}
+:global(.slide.active) .packet0 { animation-delay: 0.0s; }
+:global(.slide.active) .packet1 { animation-delay: 0.6s; }
+:global(.slide.active) .packet2 { animation-delay: 1.2s; }
+
+/* VM activity blink — irregular delays per server */
+:global(.slide.active) .vmDot   { animation: vmPulse 2.4s ease-in-out infinite; }
+:global(.slide.active) .vmDot0  { animation-delay: 0.2s; }
+:global(.slide.active) .vmDot1  { animation-delay: 1.1s; }
+:global(.slide.active) .vmDot2  { animation-delay: 0.6s; }
+:global(.slide.active) .vmDot3  { animation-delay: 1.7s; }
+:global(.slide.active) .vmDotR0 { animation-delay: 0.5s; animation-duration: 2.6s; }
+:global(.slide.active) .vmDotR1 { animation-delay: 1.4s; animation-duration: 2.2s; }
+:global(.slide.active) .vmDotR2 { animation-delay: 0.9s; animation-duration: 2.5s; }
+:global(.slide.active) .vmDotR3 { animation-delay: 2.0s; animation-duration: 2.3s; }
+
+:global(.slide.active) .card    { animation: bccAsrFadeUp 0.52s forwards; }
+:global(.slide.active) .card:nth-child(1) { animation-delay: 0.56s; }
+:global(.slide.active) .card:nth-child(2) { animation-delay: 0.66s; }
+:global(.slide.active) .card:nth-child(3) { animation-delay: 0.76s; }
+:global(.slide.active) .card:nth-child(4) { animation-delay: 0.86s; }
+:global(.slide.active) .card:nth-child(5) { animation-delay: 0.96s; }
+
+:global(.slide.active) .callout { animation: bccAsrFadeUp 0.55s 1.10s forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.slide.active) .eyebrow,
+  :global(.slide.active) .title,
+  :global(.slide.active) .lead,
+  :global(.slide.active) .repl,
+  :global(.slide.active) .card,
+  :global(.slide.active) .callout,
+  :global(.slide.active) .haloAsr,
+  :global(.slide.active) .flowBar,
+  :global(.slide.active) .packet,
+  :global(.slide.active) .vmDot {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
