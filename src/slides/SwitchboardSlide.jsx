@@ -15,11 +15,10 @@ import styles from './SwitchboardSlide.module.css'
 const CHAPTER_ORDER = ['intro', 'protect', 'recover', 'improve', 'outro']
 
 export default function SwitchboardSlide({ index }) {
-  const { goTo } = useSlides()
+  const { goTo, totalSlides } = useSlides()
   const [, force] = useState(0)
   useEffect(() => subscribeHidden(() => force((t) => t + 1)), [])
 
-  // Group slides by chapter, but skip the switchboard itself
   const grouped = CHAPTER_ORDER.map((chId) => ({
     chapter: CHAPTERS[chId],
     slides: SLIDE_REGISTRY.filter((s) => s.chapter === chId && !s.tools),
@@ -33,8 +32,19 @@ export default function SwitchboardSlide({ index }) {
   const status = totalMin <= budgetMin ? 'ok' : totalMin <= budgetMin + 5 ? 'warn' : 'over'
 
   const jumpTo = (i) => {
-    if (isHidden(i)) flagIntentionalNav()
+    flagIntentionalNav(i)
     goTo(i)
+  }
+
+  const handleToggle = (i) => {
+    // Pass totalSlides so the store can reject hiding the last visible slide
+    const ok = toggleHidden(i, totalSlides)
+    if (!ok) {
+      // Brief UX feedback that the toggle was rejected
+      // (Could surface as a toast later; for now the switch just stays on.)
+      // eslint-disable-next-line no-console
+      console.warn('Cannot hide the last visible slide. Unhide another first.')
+    }
   }
 
   return (
@@ -106,9 +116,11 @@ export default function SwitchboardSlide({ index }) {
                       <button
                         type="button"
                         className={`${styles.toggle} ${hidden ? styles.toggleOff : styles.toggleOn}`}
-                        onClick={() => toggleHidden(s.i)}
+                        onClick={() => handleToggle(s.i)}
                         title={hidden ? 'Include in deck' : 'Skip in deck'}
-                        aria-label={hidden ? 'Include slide' : 'Skip slide'}
+                        role="switch"
+                        aria-checked={!hidden}
+                        aria-label={`${s.title}: ${hidden ? 'currently hidden' : 'currently visible'}`}
                       >
                         <span className={styles.toggleTrack}>
                           <span className={styles.toggleKnob} />

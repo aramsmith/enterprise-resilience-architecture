@@ -5,6 +5,9 @@ const KEY = 'deck-hidden-slides'
 const FIRST_LOAD_KEY = 'deck-hidden-init-v1'
 const listeners = new Set()
 let cache = null
+// Tools-slide indices (e.g. switchboard) are excluded from "presentable"
+// counts so the UI doesn't show "1 hidden" for the always-hidden switchboard.
+const TOOL_INDICES = new Set([21])
 
 function load() {
   if (cache) return cache
@@ -12,8 +15,7 @@ function load() {
     const raw = typeof window !== 'undefined' ? window.localStorage.getItem(KEY) : null
     cache = new Set(raw ? JSON.parse(raw) : [])
     // On first load ever, auto-hide the switchboard slide (index 21)
-    // so it doesn't appear during arrow-key presentation. The user can
-    // jump to it via the ☰ button and unhide if desired.
+    // so it doesn't appear during arrow-key presentation.
     if (typeof window !== 'undefined' && !window.localStorage.getItem(FIRST_LOAD_KEY)) {
       cache.add(21)
       window.localStorage.setItem(FIRST_LOAD_KEY, '1')
@@ -23,6 +25,24 @@ function load() {
     cache = new Set()
   }
   return cache
+}
+
+// Reload state from localStorage and notify subscribers. Used by the
+// cross-tab storage listener so two open tabs stay in sync.
+function reloadFromStorage() {
+  try {
+    const raw = window.localStorage.getItem(KEY)
+    cache = new Set(raw ? JSON.parse(raw) : [])
+  } catch {
+    cache = new Set()
+  }
+  listeners.forEach((fn) => fn())
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (e) => {
+    if (e.key === KEY) reloadFromStorage()
+  })
 }
 
 function save() {
@@ -36,11 +56,35 @@ export function isHidden(index) {
   return load().has(index)
 }
 
-export function toggleHidden(index) {
+export function isToolSlide(index) {
+  return TOOL_INDICES.has(index)
+}
+
+/**
+ * Toggle a slide's hidden state. Refuses to hide the last visible
+ * presentable slide to avoid the "all hidden" navigation trap.
+ * Returns true on success, false if the toggle was rejected.
+ */
+export function toggleHidden(index, totalSlides) {
   const s = load()
-  if (s.has(index)) s.delete(index)
-  else s.add(index)
+  if (s.has(index)) {
+    s.delete(index)
+    save()
+    return true
+  }
+  // Trying to hide. Make sure at least one presentable slide remains visible.
+  if (typeof totalSlides === 'number') {
+    let visibleRemaining = 0
+    for (let i = 0; i < totalSlides; i++) {
+      if (TOOL_INDICES.has(i)) continue
+      if (i === index) continue
+      if (!s.has(i)) visibleRemaining++
+    }
+    if (visibleRemaining === 0) return false
+  }
+  s.add(index)
   save()
+  return true
 }
 
 export function clearAllHidden() {
@@ -52,21 +96,38 @@ export function getHiddenIndices() {
   return new Set(load())
 }
 
+/** Hidden count excluding tool slides (switchboard) for UI display. */
+export function getPresentableHiddenCount() {
+  let n = 0
+  for (const i of load()) {
+    if (!TOOL_INDICES.has(i)) n++
+  }
+  return n
+}
+
 export function subscribe(fn) {
   listeners.add(fn)
   return () => listeners.delete(fn)
 }
 
-// When navigating intentionally to a hidden slide (e.g., via the "N hidden"
-// chip), set this flag so the auto-skip logic lets the user land there.
-let intentionalNavPending = false
-export function flagIntentionalNav() {
-  intentionalNavPending = true
+// Intentional-navigation marker. The author may explicitly jump to a
+// hidden slide (via switchboard Go button or unhide chip). We store the
+// target index so the auto-skip only suppresses when the nav lands on
+// exactly that target — preventing the old global-boolean leak where a
+// no-op goTo would leave the flag set for the next real navigation.
+let intentionalNavTarget = null
+export function flagIntentionalNav(targetIndex) {
+  intentionalNavTarget = typeof targetIndex === 'number' ? targetIndex : null
 }
-export function consumeIntentionalNav() {
-  const v = intentionalNavPending
-  intentionalNavPending = false
-  return v
+export function consumeIntentionalNav(currentIndex) {
+  if (intentionalNavTarget !== null && intentionalNavTarget === currentIndex) {
+    intentionalNavTarget = null
+    return true
+  }
+  return false
+}
+export function clearIntentionalNav() {
+  intentionalNavTarget = null
 }
 
 /**
