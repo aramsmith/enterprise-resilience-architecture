@@ -7,6 +7,7 @@ import {
   subscribe as subscribeHidden,
   nextVisibleIndex,
 } from '../lib/hiddenSlides.js'
+import PresenterTimer from './PresenterTimer.jsx'
 import styles from './SlideCounter.module.css'
 
 export default function SlideCounter() {
@@ -50,6 +51,7 @@ export default function SlideCounter() {
 
   return (
     <>
+      <PresenterTimer />
       <div ref={ref} className={styles.metaBar} aria-hidden="true">
         <button
           type="button"
