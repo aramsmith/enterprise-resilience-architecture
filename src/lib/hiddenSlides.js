@@ -2,6 +2,7 @@
 // Used by SlideCounter to render the eye toggle and auto-skip hidden slides.
 
 const KEY = 'deck-hidden-slides'
+const FIRST_LOAD_KEY = 'deck-hidden-init-v1'
 const listeners = new Set()
 let cache = null
 
@@ -10,6 +11,14 @@ function load() {
   try {
     const raw = typeof window !== 'undefined' ? window.localStorage.getItem(KEY) : null
     cache = new Set(raw ? JSON.parse(raw) : [])
+    // On first load ever, auto-hide the switchboard slide (index 21)
+    // so it doesn't appear during arrow-key presentation. The user can
+    // jump to it via the ☰ button and unhide if desired.
+    if (typeof window !== 'undefined' && !window.localStorage.getItem(FIRST_LOAD_KEY)) {
+      cache.add(21)
+      window.localStorage.setItem(FIRST_LOAD_KEY, '1')
+      try { window.localStorage.setItem(KEY, JSON.stringify([...cache])) } catch { /* ignore */ }
+    }
   } catch {
     cache = new Set()
   }

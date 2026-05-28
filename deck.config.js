@@ -19,6 +19,7 @@ import ThankYouSlide from './src/slides/ThankYouSlide.jsx'
 import ProtectDividerSlide from './src/slides/ProtectDividerSlide.jsx'
 import RecoverDividerSlide from './src/slides/RecoverDividerSlide.jsx'
 import ImproveDividerSlide from './src/slides/ImproveDividerSlide.jsx'
+import SwitchboardSlide from './src/slides/SwitchboardSlide.jsx'
 
 export default {
   id: 'enterprise-resilience-architecture',
@@ -57,5 +58,6 @@ export default {
     AiOpsSlide,
     ClosingSlide,
     ThankYouSlide,
+    SwitchboardSlide,
   ],
 }

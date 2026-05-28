@@ -1,0 +1,312 @@
+.switchboard {
+  background:
+    radial-gradient(900px 600px at 80% 20%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%),
+    radial-gradient(800px 500px at 15% 90%, color-mix(in srgb, var(--purple-deep) 16%, transparent), transparent 70%),
+    var(--background);
+  padding: 0 0 44px 0;
+}
+
+.body {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 18px;
+}
+
+/* ---- Header ---- */
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.eyebrow {
+  margin: 0 0 4px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.title {
+  margin: 0 0 6px 0;
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: var(--foreground);
+}
+
+.lead {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+  max-width: 580px;
+}
+.lead strong {
+  color: var(--foreground);
+  font-weight: 700;
+}
+
+/* ---- Summary panel ---- */
+.summary {
+  display: grid;
+  gap: 8px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--secondary) 80%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.summaryItem {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.summaryLabel {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted-foreground);
+  font-weight: 700;
+  flex: 1;
+  min-width: 0;
+}
+.summaryValueAccent {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+.summaryValuePink {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--pink);
+}
+.summaryValueMuted {
+  font-size: 0.92rem;
+  color: var(--muted-foreground);
+}
+.summarySep {
+  color: var(--muted-foreground);
+  opacity: 0.6;
+}
+.summaryTime {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--foreground);
+}
+
+.time_ok    .summaryTime { color: #10B981; }
+.time_warn  .summaryTime { color: #F59E0B; }
+.time_over  .summaryTime { color: var(--pink); }
+
+.pulseDot {
+  animation: pulseFade 1.6s ease-in-out infinite;
+}
+@keyframes pulseFade {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.45; }
+}
+
+.actions {
+  margin-top: 4px;
+  display: flex;
+  gap: 6px;
+}
+.actionBtn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+.actionBtn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ---- Chapter groups ---- */
+.chapterGroups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.chapterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--secondary) 60%, transparent);
+}
+
+.groupHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 2px 4px 2px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+}
+.groupBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--ch, var(--accent));
+  color: var(--background);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+.groupLabel {
+  flex: 1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--foreground);
+}
+.groupCount {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.66rem;
+  color: var(--muted-foreground);
+  font-weight: 700;
+}
+
+/* ---- Tiles ---- */
+.tileList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tile {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto auto;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--background) 50%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+  transition: background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+}
+.tile:hover {
+  background: color-mix(in srgb, var(--accent) 8%, var(--background));
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+}
+
+.tileHidden {
+  opacity: 0.45;
+}
+.tileHidden .tileTitle {
+  text-decoration: line-through;
+}
+
+.tileNumber {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+.tileMain {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+.tileTitle {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+.tileMeta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6rem;
+  color: var(--muted-foreground);
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+/* ---- Toggle switch ---- */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+}
+.toggle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 70%, transparent);
+  border-radius: 999px;
+}
+.toggleTrack {
+  position: relative;
+  width: 30px;
+  height: 16px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 70%, transparent);
+  transition: background-color 200ms ease;
+}
+.toggleKnob {
+  position: absolute;
+  top: 2px;
+  left: 16px;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--background);
+  transition: left 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.toggleOff .toggleTrack {
+  background: color-mix(in srgb, var(--muted-foreground) 30%, transparent);
+}
+.toggleOff .toggleKnob {
+  left: 2px;
+}
+
+/* ---- Go button ---- */
+.goBtn {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.goBtn:hover {
+  background: var(--accent);
+  color: var(--background);
+}

@@ -58,6 +58,10 @@ export default function SlideCounter() {
   const hiddenIndices = [...getHiddenIndices()].sort((a, b) => a - b)
   const hiddenCount = hiddenIndices.length
 
+  // Eye + N-hidden chip only show on the switchboard slide (last in deck).
+  // Other slides just need the dashboard icon to JUMP to the switchboard.
+  const isSwitchboard = myIndex === totalSlides - 1
+
   // Jump to the next hidden slide (so the author can unhide it).
   // Shift-click clears ALL hidden in one shot.
   const goToNextHidden = (e) => {
@@ -75,17 +79,32 @@ export default function SlideCounter() {
     <>
       <PresenterTimer />
       <div ref={ref} className={styles.metaBar} aria-hidden="true">
+        {isSwitchboard && (
+          <button
+            type="button"
+            className={`${styles.eyeBtn} ${hidden ? styles.eyeBtnHidden : ''}`}
+            onClick={() => myIndex != null && toggleHidden(myIndex)}
+            title={hidden ? 'Slide is hidden — click to show' : 'Hide this slide from the present flow'}
+            aria-label={hidden ? 'Unhide slide' : 'Hide slide'}
+          >
+            {hidden ? <EyeOffIcon /> : <EyeIcon />}
+          </button>
+        )}
+
         <button
           type="button"
-          className={`${styles.eyeBtn} ${hidden ? styles.eyeBtnHidden : ''}`}
-          onClick={() => myIndex != null && toggleHidden(myIndex)}
-          title={hidden ? 'Slide is hidden — click to show' : 'Hide this slide from the present flow'}
-          aria-label={hidden ? 'Unhide slide' : 'Hide slide'}
+          className={styles.boardBtn}
+          onClick={() => {
+            flagIntentionalNav()
+            goTo(totalSlides - 1)
+          }}
+          title="Open switchboard (toggle slides on/off)"
+          aria-label="Open switchboard"
         >
-          {hidden ? <EyeOffIcon /> : <EyeIcon />}
+          <BoardIcon />
         </button>
 
-        {hiddenCount > 0 && (
+        {isSwitchboard && hiddenCount > 0 && (
           <button
             type="button"
             className={styles.hiddenChip}
@@ -123,7 +142,7 @@ export default function SlideCounter() {
 
       {hidden && (
         <div className={styles.hiddenBadge} aria-hidden="true">
-          <EyeOffIcon /> Hidden &middot; skipped during present
+          <EyeOffIcon /> Hidden &middot; skipped during present &middot; visit the switchboard to unhide
         </div>
       )}
     </>
@@ -155,6 +174,17 @@ function EyeOffIcon() {
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
       <line x1="1" y1="1" x2="23" y2="23" />
+    </svg>
+  )
+}
+
+function BoardIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="7" height="7" rx="1" />
+      <rect x="14" y="3" width="7" height="7" rx="1" />
+      <rect x="3" y="14" width="7" height="7" rx="1" />
+      <rect x="14" y="14" width="7" height="7" rx="1" />
     </svg>
   )
 }
