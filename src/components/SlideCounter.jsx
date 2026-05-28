@@ -4,8 +4,12 @@ import { getChapter, TRACKED_CHAPTERS } from '../lib/chapters.js'
 import {
   isHidden,
   toggleHidden,
+  clearAllHidden,
+  getHiddenIndices,
   subscribe as subscribeHidden,
   nextVisibleIndex,
+  flagIntentionalNav,
+  consumeIntentionalNav,
 } from '../lib/hiddenSlides.js'
 import PresenterTimer from './PresenterTimer.jsx'
 import styles from './SlideCounter.module.css'
@@ -36,6 +40,9 @@ export default function SlideCounter() {
     // No real nav happened — user just toggled visibility, or this is the
     // initial mount on a directly-visited hidden slide. Don't auto-skip.
     if (current === prev) return
+    // User intentionally navigated to a hidden slide (e.g., via the
+    // "N hidden" chip to unhide it). Honor that and don't auto-skip.
+    if (consumeIntentionalNav()) return
     if (!isHidden(current)) return
     const forwardDelta = (current - prev + totalSlides) % totalSlides
     const dir = forwardDelta <= totalSlides / 2 ? 1 : -1
@@ -48,6 +55,21 @@ export default function SlideCounter() {
 
   const currentChapter = getChapter(current)
   const hidden = myIndex != null ? isHidden(myIndex) : false
+  const hiddenIndices = [...getHiddenIndices()].sort((a, b) => a - b)
+  const hiddenCount = hiddenIndices.length
+
+  // Jump to the next hidden slide (so the author can unhide it).
+  // Shift-click clears ALL hidden in one shot.
+  const goToNextHidden = (e) => {
+    if (e.shiftKey) {
+      clearAllHidden()
+      return
+    }
+    if (hiddenIndices.length === 0) return
+    const next = hiddenIndices.find((i) => i > current) ?? hiddenIndices[0]
+    flagIntentionalNav()
+    goTo(next)
+  }
 
   return (
     <>
@@ -62,6 +84,19 @@ export default function SlideCounter() {
         >
           {hidden ? <EyeOffIcon /> : <EyeIcon />}
         </button>
+
+        {hiddenCount > 0 && (
+          <button
+            type="button"
+            className={styles.hiddenChip}
+            onClick={goToNextHidden}
+            title={`${hiddenCount} hidden · click to jump to one and unhide · shift+click to unhide all`}
+            aria-label={`${hiddenCount} hidden slides; click to navigate to one`}
+          >
+            <EyeOffIcon />
+            <span className={styles.hiddenChipCount}>{hiddenCount}</span>
+          </button>
+        )}
 
         <div className={styles.tracker}>
           {TRACKED_CHAPTERS.map((ch) => {

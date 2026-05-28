@@ -48,6 +48,18 @@ export function subscribe(fn) {
   return () => listeners.delete(fn)
 }
 
+// When navigating intentionally to a hidden slide (e.g., via the "N hidden"
+// chip), set this flag so the auto-skip logic lets the user land there.
+let intentionalNavPending = false
+export function flagIntentionalNav() {
+  intentionalNavPending = true
+}
+export function consumeIntentionalNav() {
+  const v = intentionalNavPending
+  intentionalNavPending = false
+  return v
+}
+
 /**
  * Find the next visible slide in `dir` direction (+1 or -1), starting just past `from`.
  * Wraps around the deck. Returns `from` if every other slide is hidden.

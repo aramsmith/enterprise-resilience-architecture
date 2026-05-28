@@ -45,6 +45,39 @@
   border-color: var(--pink);
 }
 
+/* "N hidden" chip — appears only when there are hidden slides */
+.hiddenChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px 2px 6px;
+  height: 22px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pink) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--pink) 55%, transparent);
+  color: var(--pink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.hiddenChip:hover {
+  background: color-mix(in srgb, var(--pink) 30%, transparent);
+  transform: scale(1.05);
+}
+.hiddenChip:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--pink) 80%, transparent);
+}
+.hiddenChipCount {
+  color: var(--pink);
+}
+
 /* Chapter tracker */
 .tracker {
   display: inline-flex;
