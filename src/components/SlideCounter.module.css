@@ -1,24 +1,75 @@
-.counter {
+.metaBar {
   position: absolute;
   right: var(--space-10, 24px);
-  bottom: calc(var(--space-11, 32px) + 10px);
+  bottom: 6px;
   z-index: calc(var(--z-bar, 50) + 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Chapter tracker */
+.tracker {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--background) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--muted-foreground) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  transition: background-color 280ms ease, border-color 280ms ease, transform 280ms ease;
+}
+
+.dotActive {
+  background: var(--dot-color, var(--accent));
+  border-color: var(--dot-color, var(--accent));
+  transform: scale(1.08);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--dot-color, var(--accent)) 60%, transparent);
+}
+
+.dotMark {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--muted-foreground) 80%, transparent);
+  line-height: 1;
+}
+.dotActive .dotMark {
+  color: var(--background);
+}
+
+/* Slide counter */
+.counter {
   display: inline-flex;
   align-items: baseline;
   gap: 3px;
-  padding: 5px 11px;
+  padding: 3px 10px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--background) 70%, transparent);
   border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--muted-foreground);
-  pointer-events: none;
-  user-select: none;
 }
 
 .cur {

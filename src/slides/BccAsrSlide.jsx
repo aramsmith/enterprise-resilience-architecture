@@ -50,14 +50,14 @@ function ReplicationIllustration() {
           <stop offset="100%" stopColor="#0f1117" />
         </linearGradient>
         <linearGradient id="asrFlow" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#49C5B1" stopOpacity="0" />
-          <stop offset="50%" stopColor="#49C5B1" stopOpacity="0.85" />
+          <stop offset="0%" stopColor="var(--accent)" stopOpacity="0" />
+          <stop offset="50%" stopColor="var(--accent)" stopOpacity="0.85" />
           <stop offset="100%" stopColor="#3B82F6" stopOpacity="0" />
         </linearGradient>
         <radialGradient id="asrHalo" cx="50%" cy="50%" r="55%">
-          <stop offset="0%" stopColor="#49C5B1" stopOpacity="0.32" />
-          <stop offset="70%" stopColor="#49C5B1" stopOpacity="0.04" />
-          <stop offset="100%" stopColor="#49C5B1" stopOpacity="0" />
+          <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.32" />
+          <stop offset="70%" stopColor="var(--accent)" stopOpacity="0.04" />
+          <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
         </radialGradient>
       </defs>
 
@@ -65,13 +65,13 @@ function ReplicationIllustration() {
 
       {/* Primary region */}
       <g>
-        <rect x="14" y="42" width="98" height="140" rx="10" fill="url(#asrRegion)" stroke="#49C5B1" strokeWidth="1.6" />
-        <text x="63" y="32" fontSize="9.5" fontWeight="700" fill="#49C5B1" textAnchor="middle" letterSpacing="1.4" fontFamily="system-ui, sans-serif">PRIMARY</text>
+        <rect x="14" y="42" width="98" height="140" rx="10" fill="url(#asrRegion)" stroke="var(--accent)" strokeWidth="1.6" />
+        <text x="63" y="32" fontSize="9.5" fontWeight="700" fill="var(--accent)" textAnchor="middle" letterSpacing="1.4" fontFamily="system-ui, sans-serif">PRIMARY</text>
         <text x="63" y="196" fontSize="8" fill="#9ca3af" textAnchor="middle" fontFamily="system-ui, sans-serif">West Europe</text>
         {[0, 1, 2, 3].map((i) => (
           <g key={`vm-l-${i}`}>
             <rect x="26" y={56 + i * 28} width="74" height="20" rx="4" fill="#0a0c11" stroke="#2a2f3a" strokeWidth="0.9" />
-            <circle cx="34" cy={66 + i * 28} r="2.6" fill="#49C5B1" className={`${styles.vmDot} ${styles[`vmDot${i}`]}`} />
+            <circle cx="34" cy={66 + i * 28} r="2.6" fill="var(--accent)" className={`${styles.vmDot} ${styles[`vmDot${i}`]}`} />
             <rect x="42" y={62 + i * 28} width="36" height="3" rx="1.5" fill="#2a2f3a" />
             <rect x="42" y={68 + i * 28} width="24" height="3" rx="1.5" fill="#2a2f3a" />
           </g>
@@ -99,10 +99,10 @@ function ReplicationIllustration() {
 
       {/* Flowing packets */}
       {[0, 1, 2].map((i) => (
-        <circle key={`pkt-${i}`} cy="112" r="3" fill="#49C5B1" className={`${styles.packet} ${styles[`packet${i}`]}`} />
+        <circle key={`pkt-${i}`} cy="112" r="3" fill="var(--accent)" className={`${styles.packet} ${styles[`packet${i}`]}`} />
       ))}
 
-      <text x="150" y="100" fontSize="7.5" fill="#49C5B1" textAnchor="middle" fontWeight="700" letterSpacing="1.2" fontFamily="system-ui, sans-serif">REPLICATE</text>
+      <text x="150" y="100" fontSize="7.5" fill="var(--accent)" textAnchor="middle" fontWeight="700" letterSpacing="1.2" fontFamily="system-ui, sans-serif">REPLICATE</text>
       <text x="150" y="130" fontSize="7" fill="#9ca3af" textAnchor="middle" fontFamily="system-ui, sans-serif">continuous · RPO min</text>
     </svg>
   )

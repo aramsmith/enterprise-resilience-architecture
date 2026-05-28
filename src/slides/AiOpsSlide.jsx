@@ -49,13 +49,13 @@ function AiLoopIllustration() {
     >
       <defs>
         <radialGradient id="aiHalo" cx="50%" cy="50%" r="60%">
-          <stop offset="0%" stopColor="#49C5B1" stopOpacity="0.35" />
-          <stop offset="70%" stopColor="#49C5B1" stopOpacity="0.04" />
-          <stop offset="100%" stopColor="#49C5B1" stopOpacity="0" />
+          <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.35" />
+          <stop offset="70%" stopColor="var(--accent)" stopOpacity="0.04" />
+          <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="aiLink" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#49C5B1" stopOpacity="0" />
-          <stop offset="50%" stopColor="#49C5B1" stopOpacity="0.9" />
+          <stop offset="0%" stopColor="var(--accent)" stopOpacity="0" />
+          <stop offset="50%" stopColor="var(--accent)" stopOpacity="0.9" />
           <stop offset="100%" stopColor="#3B82F6" stopOpacity="0" />
         </linearGradient>
       </defs>
@@ -64,7 +64,7 @@ function AiLoopIllustration() {
 
       {/* Azure Service Health mark (left) — official MS icon */}
       <g className={styles.markGh} transform="translate(60 55)">
-        <circle r="30" fill="#0e1116" stroke="#49C5B1" strokeWidth="1.8" />
+        <circle r="30" fill="#0e1116" stroke="var(--accent)" strokeWidth="1.8" />
         <image
           href="/azure-service-health.svg"
           x="-19"
@@ -72,7 +72,7 @@ function AiLoopIllustration() {
           width="38"
           height="38"
         />
-        <text y="48" fontSize="7.5" fontWeight="700" fill="#49C5B1" textAnchor="middle" letterSpacing="1.2" fontFamily="system-ui, sans-serif">SERVICE HEALTH</text>
+        <text y="48" fontSize="7.5" fontWeight="700" fill="var(--accent)" textAnchor="middle" letterSpacing="1.2" fontFamily="system-ui, sans-serif">SERVICE HEALTH</text>
       </g>
 
       {/* Copilot mark (right) — official Microsoft Copilot logo */}
@@ -94,10 +94,10 @@ function AiLoopIllustration() {
 
       {/* Flowing AI tokens */}
       {[0, 1, 2, 3].map((i) => (
-        <circle key={`tok-${i}`} cy="55" r="2.6" fill="#49C5B1" className={`${styles.token} ${styles[`token${i}`]}`} />
+        <circle key={`tok-${i}`} cy="55" r="2.6" fill="var(--accent)" className={`${styles.token} ${styles[`token${i}`]}`} />
       ))}
 
-      <text x="161" y="42" fontSize="7" fill="#49C5B1" textAnchor="middle" fontWeight="700" letterSpacing="1.1" fontFamily="system-ui, sans-serif">DETECT · CORRELATE · ACT</text>
+      <text x="161" y="42" fontSize="7" fill="var(--accent)" textAnchor="middle" fontWeight="700" letterSpacing="1.1" fontFamily="system-ui, sans-serif">DETECT · CORRELATE · ACT</text>
     </svg>
   )
 }

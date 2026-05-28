@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { BottomBar, Editable, EditableList, Slide } from '@deckio/deck-engine'
 import SlideCounter from '../components/SlideCounter.jsx'
 import styles from './DecisionBridgeSlide.module.css'
@@ -77,6 +78,9 @@ const CROSS_CUTTING = [
 ]
 
 export default function DecisionBridgeSlide({ index }) {
+  const [focused, setFocused] = useState(null)
+  const toggle = (id) => setFocused((cur) => (cur === id ? null : id))
+
   return (
     <Slide index={index} className={styles.decisionBridge}>
       <div className="accent-bar" />
@@ -97,64 +101,80 @@ export default function DecisionBridgeSlide({ index }) {
           <Editable as="span" id="decisionBridge.leadB" className={styles.leadB}>
             Pick the row that meets the workload&rsquo;s RTO/RPO &mdash; then ship the Microsoft-recommended patterns and services for it.
           </Editable>
+          <span className={styles.hint} aria-hidden="true"> · Click a tier to focus it</span>
         </Editable>
 
         <EditableList
           id="decisionBridge.tiers"
           items={TIERS}
           keyOf={(t) => t.id}
-          className={styles.tiers}
+          className={`${styles.tiers} ${focused ? styles.tiersHasFocus : ''}`}
           itemClassName={styles.tier}
         >
-          {(t) => (
-            <>
-              <div className={styles.tierHead}>
-                <div className={styles.tierIdentity}>
-                  <Editable as="span" id={`decisionBridge.tiers.${t.id}.tier`} className={styles.tierBadge}>
-                    {t.tier}
-                  </Editable>
-                  <Editable as="span" id={`decisionBridge.tiers.${t.id}.label`} className={styles.tierLabel}>
-                    {t.label}
-                  </Editable>
+          {(t) => {
+            const isActive = focused === t.id
+            return (
+              <div
+                className={`${styles.tierInner} ${isActive ? styles.tierActive : ''}`}
+                onClick={() => toggle(t.id)}
+                role="button"
+                tabIndex={0}
+                aria-pressed={isActive}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    toggle(t.id)
+                  }
+                }}
+              >
+                <div className={styles.tierHead}>
+                  <div className={styles.tierIdentity}>
+                    <Editable as="span" id={`decisionBridge.tiers.${t.id}.tier`} className={styles.tierBadge}>
+                      {t.tier}
+                    </Editable>
+                    <Editable as="span" id={`decisionBridge.tiers.${t.id}.label`} className={styles.tierLabel}>
+                      {t.label}
+                    </Editable>
+                  </div>
+                  <div className={styles.tierMeta}>
+                    <Editable as="span" id={`decisionBridge.tiers.${t.id}.target`} className={styles.tierTarget}>
+                      {t.target}
+                    </Editable>
+                    <Editable as="span" id={`decisionBridge.tiers.${t.id}.pattern`} className={styles.tierPattern}>
+                      {t.pattern}
+                    </Editable>
+                  </div>
                 </div>
-                <div className={styles.tierMeta}>
-                  <Editable as="span" id={`decisionBridge.tiers.${t.id}.target`} className={styles.tierTarget}>
-                    {t.target}
-                  </Editable>
-                  <Editable as="span" id={`decisionBridge.tiers.${t.id}.pattern`} className={styles.tierPattern}>
-                    {t.pattern}
-                  </Editable>
-                </div>
-              </div>
 
-              <div className={styles.tierGroups}>
-                <div className={styles.group}>
-                  <span className={styles.groupLabel}>Patterns</span>
-                  <ul className={styles.chips}>
-                    {t.patterns.map((p, i) => (
-                      <li key={i} className={`${styles.chip} ${styles.patternChip}`}>
-                        <Editable as="span" id={`decisionBridge.tiers.${t.id}.patterns.${i}`}>
-                          {p}
-                        </Editable>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className={styles.group}>
-                  <span className={styles.groupLabel}>Azure services</span>
-                  <ul className={styles.chips}>
-                    {t.services.map((s, i) => (
-                      <li key={i} className={`${styles.chip} ${styles.serviceChip}`}>
-                        <Editable as="span" id={`decisionBridge.tiers.${t.id}.services.${i}`}>
-                          {s}
-                        </Editable>
-                      </li>
-                    ))}
-                  </ul>
+                <div className={styles.tierGroups}>
+                  <div className={styles.group}>
+                    <span className={styles.groupLabel}>Patterns</span>
+                    <ul className={styles.chips}>
+                      {t.patterns.map((p, i) => (
+                        <li key={i} className={`${styles.chip} ${styles.patternChip}`}>
+                          <Editable as="span" id={`decisionBridge.tiers.${t.id}.patterns.${i}`}>
+                            {p}
+                          </Editable>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className={styles.group}>
+                    <span className={styles.groupLabel}>Azure services</span>
+                    <ul className={styles.chips}>
+                      {t.services.map((s, i) => (
+                        <li key={i} className={`${styles.chip} ${styles.serviceChip}`}>
+                          <Editable as="span" id={`decisionBridge.tiers.${t.id}.services.${i}`}>
+                            {s}
+                          </Editable>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </div>
-            </>
-          )}
+            )
+          }}
         </EditableList>
 
         <section className={styles.crossCutting} aria-label="Cross-cutting capabilities applied to every tier">

@@ -46,16 +46,16 @@ function VaultIllustration() {
     >
       <defs>
         <radialGradient id="vaultHalo" cx="50%" cy="50%" r="55%">
-          <stop offset="0%" stopColor="#49C5B1" stopOpacity="0.45" />
-          <stop offset="65%" stopColor="#49C5B1" stopOpacity="0.06" />
-          <stop offset="100%" stopColor="#49C5B1" stopOpacity="0" />
+          <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.45" />
+          <stop offset="65%" stopColor="var(--accent)" stopOpacity="0.06" />
+          <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="vaultBody" x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stopColor="#1a1d24" />
           <stop offset="100%" stopColor="#0f1117" />
         </linearGradient>
         <linearGradient id="shieldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#49C5B1" />
+          <stop offset="0%" stopColor="var(--accent)" />
           <stop offset="100%" stopColor="#3B82F6" stopOpacity="0.8" />
         </linearGradient>
       </defs>
@@ -70,7 +70,7 @@ function VaultIllustration() {
         className={styles.shield}
       />
 
-      <rect x="58" y="56" width="104" height="116" rx="11" fill="url(#vaultBody)" stroke="#49C5B1" strokeWidth="2.2" />
+      <rect x="58" y="56" width="104" height="116" rx="11" fill="url(#vaultBody)" stroke="var(--accent)" strokeWidth="2.2" />
       <rect x="68" y="66" width="84" height="96" rx="7" fill="#0a0c11" stroke="#2a2f3a" strokeWidth="1" />
 
       {/* LCD readout */}
@@ -81,7 +81,7 @@ function VaultIllustration() {
           cx={88 + i * 12}
           cy={81}
           r={2.4}
-          fill="#49C5B1"
+          fill="var(--accent)"
           className={`${styles.lcdDot} ${styles[`lcdDot${i + 1}`]}`}
         />
       ))}
@@ -100,7 +100,7 @@ function VaultIllustration() {
             y={cy + 3.2}
             fontSize="7.5"
             fontWeight="700"
-            fill="#49C5B1"
+            fill="var(--accent)"
             textAnchor="middle"
             fontFamily="ui-monospace, Menlo, Consolas, monospace"
           >
@@ -110,11 +110,11 @@ function VaultIllustration() {
       ))}
 
       {/* Handles */}
-      <rect x="118" y="165" width="26" height="6" rx="3" fill="#49C5B1" />
+      <rect x="118" y="165" width="26" height="6" rx="3" fill="var(--accent)" />
       <rect x="76" y="165" width="26" height="6" rx="3" fill="#2a2f3a" />
 
       <g transform="translate(165 38)" className={styles.wormBadge}>
-        <rect x="-26" y="-12" width="52" height="24" rx="4" fill="#49C5B1" />
+        <rect x="-26" y="-12" width="52" height="24" rx="4" fill="var(--accent)" />
         <text x="0" y="5" fontSize="11" fontWeight="800" fill="#0a0c11" textAnchor="middle" fontFamily="system-ui, sans-serif" letterSpacing="0.5">WORM</text>
       </g>
     </svg>

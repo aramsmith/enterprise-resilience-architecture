@@ -1,0 +1,29 @@
+.reveal {
+  opacity: 0;
+  transition-property: opacity, transform, filter;
+  transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform, filter;
+  filter: blur(6px);
+}
+
+.from_up    { transform: translate3d(0, 28px, 0); }
+.from_down  { transform: translate3d(0, -28px, 0); }
+.from_left  { transform: translate3d(-32px, 0, 0); }
+.from_right { transform: translate3d(32px, 0, 0); }
+.from_scale { transform: scale(0.94); }
+.from_none  { transform: none; }
+
+.in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}

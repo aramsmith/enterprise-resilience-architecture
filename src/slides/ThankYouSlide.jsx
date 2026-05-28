@@ -23,14 +23,14 @@ function QuestionMarksIllustration() {
     >
       <defs>
         <linearGradient id="qmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%"   stopColor="#49C5B1" />
+          <stop offset="0%"   stopColor="var(--accent)" />
           <stop offset="50%"  stopColor="#67E8C9" />
           <stop offset="100%" stopColor="#3B82F6" />
         </linearGradient>
         <radialGradient id="qmHalo" cx="50%" cy="50%" r="50%">
-          <stop offset="0%"   stopColor="#49C5B1" stopOpacity="0.45" />
-          <stop offset="55%"  stopColor="#49C5B1" stopOpacity="0.12" />
-          <stop offset="100%" stopColor="#49C5B1" stopOpacity="0" />
+          <stop offset="0%"   stopColor="var(--accent)" stopOpacity="0.45" />
+          <stop offset="55%"  stopColor="var(--accent)" stopOpacity="0.12" />
+          <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
         </radialGradient>
       </defs>
 
@@ -47,7 +47,7 @@ function QuestionMarksIllustration() {
             cx={280 + Math.cos(rad) * r}
             cy={170 + Math.sin(rad) * r}
             r={i % 2 === 0 ? 2.5 : 1.6}
-            fill="#49C5B1"
+            fill="var(--accent)"
             className={`${styles.spark} ${styles[`spark${i}`]}`}
           />
         )

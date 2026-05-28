@@ -68,17 +68,17 @@ function BreakGlassIllustration() {
           <stop offset="100%" stopColor="#1a0608" />
         </linearGradient>
         <linearGradient id="bgGlass" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#49C5B1" stopOpacity="0.18" />
+          <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.18" />
           <stop offset="100%" stopColor="#3B82F6" stopOpacity="0.10" />
         </linearGradient>
         <linearGradient id="bgHex" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#49C5B1" />
+          <stop offset="0%" stopColor="var(--accent)" />
           <stop offset="100%" stopColor="#3B82F6" />
         </linearGradient>
         <radialGradient id="bgGlow" cx="50%" cy="50%" r="60%">
-          <stop offset="0%" stopColor="#49C5B1" stopOpacity="0.45" />
-          <stop offset="70%" stopColor="#49C5B1" stopOpacity="0.05" />
-          <stop offset="100%" stopColor="#49C5B1" stopOpacity="0" />
+          <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.45" />
+          <stop offset="70%" stopColor="var(--accent)" stopOpacity="0.05" />
+          <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
         </radialGradient>
       </defs>
 
@@ -106,16 +106,16 @@ function BreakGlassIllustration() {
         <path
           d="M140 89 L165 103 L165 131 L140 145 L115 131 L115 103 Z"
           fill="none"
-          stroke="#49C5B1"
+          stroke="var(--accent)"
           strokeWidth="0.9"
           strokeOpacity="0.45"
         />
         {/* Key icon inside */}
-        <circle cx="131" cy="119" r="6" fill="none" stroke="#49C5B1" strokeWidth="1.9" />
-        <circle cx="131" cy="119" r="2" fill="#49C5B1" />
-        <line x1="137" y1="119" x2="155" y2="119" stroke="#49C5B1" strokeWidth="1.9" strokeLinecap="round" />
-        <line x1="150" y1="119" x2="150" y2="124" stroke="#49C5B1" strokeWidth="1.9" strokeLinecap="round" />
-        <line x1="155" y1="119" x2="155" y2="126" stroke="#49C5B1" strokeWidth="1.9" strokeLinecap="round" />
+        <circle cx="131" cy="119" r="6" fill="none" stroke="var(--accent)" strokeWidth="1.9" />
+        <circle cx="131" cy="119" r="2" fill="var(--accent)" />
+        <line x1="137" y1="119" x2="155" y2="119" stroke="var(--accent)" strokeWidth="1.9" strokeLinecap="round" />
+        <line x1="150" y1="119" x2="150" y2="124" stroke="var(--accent)" strokeWidth="1.9" strokeLinecap="round" />
+        <line x1="155" y1="119" x2="155" y2="126" stroke="var(--accent)" strokeWidth="1.9" strokeLinecap="round" />
       </g>
 
       {/* Glass overlay */}
@@ -131,11 +131,11 @@ function BreakGlassIllustration() {
       </g>
 
       {/* Bottom label */}
-      <text x="140" y="178" fontSize="7" fontWeight="700" fill="#49C5B1" textAnchor="middle" letterSpacing="1.4" fontFamily="system-ui, sans-serif">BREAK-GLASS · MICROSOFT ENTRA ID</text>
+      <text x="140" y="178" fontSize="7" fontWeight="700" fill="var(--accent)" textAnchor="middle" letterSpacing="1.4" fontFamily="system-ui, sans-serif">BREAK-GLASS · MICROSOFT ENTRA ID</text>
 
       {/* Status LEDs */}
       <circle cx="40" cy="45" r="2.4" fill="#ff6b6b" className={styles.ledA} />
-      <circle cx="240" cy="45" r="2.4" fill="#49C5B1" className={styles.ledB} />
+      <circle cx="240" cy="45" r="2.4" fill="var(--accent)" className={styles.ledB} />
     </svg>
   )
 }

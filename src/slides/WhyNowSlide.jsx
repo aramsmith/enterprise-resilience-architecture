@@ -1,5 +1,6 @@
 import { BottomBar, Editable, EditableList, Slide } from '@deckio/deck-engine'
 import SlideCounter from '../components/SlideCounter.jsx'
+import Counter from '../components/Counter.jsx'
 import styles from './WhyNowSlide.module.css'
 
 const POINTS = [
@@ -39,6 +40,44 @@ export default function WhyNowSlide({ index }) {
             Resilience must be intentional.
           </Editable>
         </p>
+
+        <div className={styles.stats} aria-label="Industry resilience stats">
+          <div className={styles.stat}>
+            <div className={styles.statValue}>
+              <Counter index={index} to={59} duration={1600} delay={1000} suffix="%" />
+            </div>
+            <Editable as="p" id="whyNow.stat1.label" className={styles.statLabel}>
+              of organizations hit by ransomware in 2024
+            </Editable>
+            <Editable as="p" id="whyNow.stat1.source" className={styles.statSource}>
+              Sophos State of Ransomware 2024
+            </Editable>
+          </div>
+          <div className={styles.statDivider} aria-hidden="true" />
+          <div className={styles.stat}>
+            <div className={styles.statValue}>
+              <Counter index={index} to={4.88} decimals={2} duration={1800} delay={1200} prefix="$" suffix="M" />
+            </div>
+            <Editable as="p" id="whyNow.stat2.label" className={styles.statLabel}>
+              average cost of a data breach
+            </Editable>
+            <Editable as="p" id="whyNow.stat2.source" className={styles.statSource}>
+              IBM Cost of a Data Breach 2024
+            </Editable>
+          </div>
+          <div className={styles.statDivider} aria-hidden="true" />
+          <div className={styles.stat}>
+            <div className={styles.statValue}>
+              <Counter index={index} to={258} duration={1900} delay={1400} suffix=" days" />
+            </div>
+            <Editable as="p" id="whyNow.stat3.label" className={styles.statLabel}>
+              average breach lifecycle, detect to contain
+            </Editable>
+            <Editable as="p" id="whyNow.stat3.source" className={styles.statSource}>
+              IBM Cost of a Data Breach 2024
+            </Editable>
+          </div>
+        </div>
 
         <EditableList
           id="whyNow.points"

@@ -49,14 +49,14 @@ function JourneyIllustration() {
     >
       <defs>
         <linearGradient id="journeyStroke" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%"   stopColor="#49C5B1" stopOpacity="0.85" />
-          <stop offset="50%"  stopColor="#49C5B1" stopOpacity="0.95" />
+          <stop offset="0%"   stopColor="var(--accent)" stopOpacity="0.85" />
+          <stop offset="50%"  stopColor="var(--accent)" stopOpacity="0.95" />
           <stop offset="100%" stopColor="#3B82F6" stopOpacity="0.85" />
         </linearGradient>
         <radialGradient id="journeyHalo" cx="50%" cy="50%" r="50%">
-          <stop offset="0%"   stopColor="#49C5B1" stopOpacity="0.28" />
-          <stop offset="60%"  stopColor="#49C5B1" stopOpacity="0.08" />
-          <stop offset="100%" stopColor="#49C5B1" stopOpacity="0" />
+          <stop offset="0%"   stopColor="var(--accent)" stopOpacity="0.28" />
+          <stop offset="60%"  stopColor="var(--accent)" stopOpacity="0.08" />
+          <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
         </radialGradient>
         <marker
           id="cycleArrow"
@@ -67,7 +67,7 @@ function JourneyIllustration() {
           markerHeight="6"
           orient="auto-start-reverse"
         >
-          <path d="M 0 0 L 10 5 L 0 10 z" fill="#49C5B1" />
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)" />
         </marker>
       </defs>
 
@@ -88,7 +88,7 @@ function JourneyIllustration() {
       <path
         d="M 580 90 L 588 92"
         fill="none"
-        stroke="#49C5B1"
+        stroke="var(--accent)"
         strokeWidth="2"
         markerEnd="url(#cycleArrow)"
         opacity="0.9"
@@ -96,7 +96,7 @@ function JourneyIllustration() {
       <path
         d="M 220 130 L 210 129"
         fill="none"
-        stroke="#49C5B1"
+        stroke="var(--accent)"
         strokeWidth="2"
         markerEnd="url(#cycleArrow)"
         opacity="0.9"
@@ -109,15 +109,15 @@ function JourneyIllustration() {
         { x: 750, label: 'IMPROVE',  sub: 'Refine BCC' },
       ].map((n, i) => (
         <g key={n.label} className={`${styles.node} ${styles[`node${i}`]}`} transform={`translate(${n.x} 60)`}>
-          <circle r="14" fill="#0e1116" stroke="#49C5B1" strokeWidth="1.6" />
-          <circle r="5"  fill="#49C5B1" />
-          <text y="-22" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#49C5B1" letterSpacing="1.4" fontFamily="system-ui, sans-serif">{n.label}</text>
+          <circle r="14" fill="#0e1116" stroke="var(--accent)" strokeWidth="1.6" />
+          <circle r="5"  fill="var(--accent)" />
+          <text y="-22" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="var(--accent)" letterSpacing="1.4" fontFamily="system-ui, sans-serif">{n.label}</text>
           <text y="34" textAnchor="middle" fontSize="10" fontWeight="600" fill="color-mix(in srgb, #ffffff 78%, transparent)" letterSpacing="0.6" fontFamily="system-ui, sans-serif">{n.sub}</text>
         </g>
       ))}
 
       {/* Traveling pulse — rides the closed cycle path continuously */}
-      <circle r="4.5" fill="#49C5B1" className={styles.pulse}>
+      <circle r="4.5" fill="var(--accent)" className={styles.pulse}>
         <animateMotion dur="9s" repeatCount="indefinite" rotate="auto">
           <mpath href="#cyclePath" />
         </animateMotion>

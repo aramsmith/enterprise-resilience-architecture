@@ -16,6 +16,9 @@ import WafSlide from './src/slides/WafSlide.jsx'
 import AiOpsSlide from './src/slides/AiOpsSlide.jsx'
 import ClosingSlide from './src/slides/ClosingSlide.jsx'
 import ThankYouSlide from './src/slides/ThankYouSlide.jsx'
+import ProtectDividerSlide from './src/slides/ProtectDividerSlide.jsx'
+import RecoverDividerSlide from './src/slides/RecoverDividerSlide.jsx'
+import ImproveDividerSlide from './src/slides/ImproveDividerSlide.jsx'
 
 export default {
   id: 'enterprise-resilience-architecture',
@@ -35,11 +38,13 @@ export default {
   slides: [
     CoverSlide,
     WhyNowSlide,
+    ProtectDividerSlide,
     ScenariosSlide,
     PillarsSlide,
     MvcSlide,
     SharedResponsibilitySlide,
     MirpSlide,
+    RecoverDividerSlide,
     GeographiesSlide,
     PatternsSlide,
     DecisionBridgeSlide,
@@ -48,6 +53,7 @@ export default {
     BccBackupSlide,
     BccAsrSlide,
     IdentityResilienceSlide,
+    ImproveDividerSlide,
     AiOpsSlide,
     ClosingSlide,
     ThankYouSlide,

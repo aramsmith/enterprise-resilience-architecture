@@ -97,6 +97,24 @@
   width: 285px;
   height: 285px;
   filter: drop-shadow(0 22px 42px color-mix(in srgb, var(--accent) 32%, transparent));
+  opacity: 0;
+  transform: scale(0.82) translateY(20px);
+  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1) 200ms,
+              transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+}
+
+:global(.slide.active) .vault {
+  opacity: 1;
+  transform: none;
+}
+
+/* Vault halo pulses on entry */
+:global(.slide.active) .halo {
+  animation: vaultHaloPulse 3s ease-in-out 700ms 2;
+}
+@keyframes vaultHaloPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 1.2; transform: scale(1.08); }
 }
 
 .cards {
@@ -239,7 +257,7 @@
 
 @keyframes keyPress {
   0%, 88%, 100% { fill: #11141c; }
-  90%, 96%      { fill: #49C5B1; }
+  90%, 96%      { fill: var(--accent); }
 }
 
 @keyframes lcdFill {

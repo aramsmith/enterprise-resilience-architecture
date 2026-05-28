@@ -72,6 +72,15 @@
   font-weight: 600;
 }
 
+.hint {
+  display: inline;
+  margin-left: 6px;
+  font-size: 0.78em;
+  font-style: italic;
+  color: var(--muted-foreground);
+  opacity: 0.8;
+}
+
 .tiers {
   display: grid;
   gap: 10px;
@@ -82,7 +91,7 @@
   position: relative;
   display: grid;
   gap: 10px;
-  padding: 14px 16px;
+  padding: 0;
   border: 1px solid var(--border);
   border-radius: 16px;
   background: linear-gradient(
@@ -90,6 +99,40 @@
     color-mix(in srgb, var(--secondary) 92%, transparent),
     color-mix(in srgb, var(--surface-overlay) 74%, transparent)
   );
+  transition: opacity 280ms ease, transform 280ms ease, box-shadow 280ms ease, border-color 280ms ease;
+}
+
+.tierInner {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  cursor: pointer;
+  border-radius: 16px;
+  outline: none;
+}
+.tierInner:focus-visible {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+
+/* Hover hint */
+.tier:hover {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+}
+
+/* When ANY tier is focused, dim the non-focused ones */
+.tiersHasFocus .tier:not(:has(.tierActive)) {
+  opacity: 0.35;
+  filter: saturate(0.5);
+  transform: scale(0.98);
+}
+
+/* The focused tier */
+.tier:has(.tierActive) {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 1px var(--accent),
+    0 12px 32px -10px color-mix(in srgb, var(--accent) 55%, transparent);
+  transform: scale(1.012);
 }
 
 .tier::before {

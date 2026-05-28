@@ -1,0 +1,68 @@
+/* Chapter color system — pure CSS via data-slide attribute set by the engine.
+   No JavaScript needed, no race condition on initial paint.
+   Update the slide-index ranges below if deck.config.js order changes. */
+
+:root {
+  --ch-protect: #F59E0B;        /* amber */
+  --ch-protect-warm: #FBBF24;   /* yellow-amber */
+  --ch-protect-deep: #EA580C;   /* orange */
+  --ch-protect-soft: rgba(245, 158, 11, 0.18);
+
+  --ch-recover: #3B82F6;        /* blue */
+  --ch-recover-light: #60A5FA;  /* light blue */
+  --ch-recover-deep: #2563EB;   /* deep blue */
+  --ch-recover-soft: rgba(59, 130, 246, 0.18);
+
+  --ch-improve: #10B981;        /* emerald */
+  --ch-improve-bright: #34D399; /* bright green */
+  --ch-improve-deep: #059669;   /* deep green */
+  --ch-improve-soft: rgba(16, 185, 129, 0.18);
+}
+
+/* Protect — slides 2..7 (ProtectDivider, Scenarios, Pillars, Mvc, SharedResp, Mirp) */
+.slide[data-slide="2"],
+.slide[data-slide="3"],
+.slide[data-slide="4"],
+.slide[data-slide="5"],
+.slide[data-slide="6"],
+.slide[data-slide="7"] {
+  --accent: var(--ch-protect);
+  --accent-soft: var(--ch-protect-soft);
+  --green: var(--ch-protect-warm);
+  --cyan: var(--ch-protect-deep);
+}
+
+/* Recover — slides 8..16 (RecoverDivider..IdentityResilience) */
+.slide[data-slide="8"],
+.slide[data-slide="9"],
+.slide[data-slide="10"],
+.slide[data-slide="11"],
+.slide[data-slide="12"],
+.slide[data-slide="13"],
+.slide[data-slide="14"],
+.slide[data-slide="15"],
+.slide[data-slide="16"] {
+  --accent: var(--ch-recover);
+  --accent-soft: var(--ch-recover-soft);
+  --green: var(--ch-recover-light);
+  --cyan: var(--ch-recover-deep);
+}
+
+/* Improve — slides 17..19 (ImproveDivider, AiOps, Closing) */
+.slide[data-slide="17"],
+.slide[data-slide="18"],
+.slide[data-slide="19"] {
+  --accent: var(--ch-improve);
+  --accent-soft: var(--ch-improve-soft);
+  --green: var(--ch-improve-bright);
+  --cyan: var(--ch-improve-deep);
+}
+
+/* Slides 0, 1, 20 keep the original deck accent (#49C5B1) */
+
+/* Legacy: also support class-based chapter scoping for any code that still applies it */
+.slide.chapter-protect { --accent: var(--ch-protect); --accent-soft: var(--ch-protect-soft); --green: var(--ch-protect-warm); --cyan: var(--ch-protect-deep); }
+.slide.chapter-recover { --accent: var(--ch-recover); --accent-soft: var(--ch-recover-soft); --green: var(--ch-recover-light); --cyan: var(--ch-recover-deep); }
+.slide.chapter-improve { --accent: var(--ch-improve); --accent-soft: var(--ch-improve-soft); --green: var(--ch-improve-bright); --cyan: var(--ch-improve-deep); }
+
+

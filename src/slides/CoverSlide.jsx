@@ -5,6 +5,7 @@
  */
 import { BottomBar, Editable, Slide } from '@deckio/deck-engine'
 import SlideCounter from '../components/SlideCounter.jsx'
+import LiveTicker from '../components/LiveTicker.jsx'
 import styles from './CoverSlide.module.css'
 
 export default function CoverSlide() {
@@ -24,6 +25,10 @@ export default function CoverSlide() {
           <Editable as="p" id="cover.subtitle" multiline className={styles.subtitle}>
             It matters now more than ever
           </Editable>
+
+          <div className={styles.tickerWrap}>
+            <LiveTicker slideIndex={0} />
+          </div>
 
           <div className={styles.meta}>
             <div className={styles.metaItem}>
