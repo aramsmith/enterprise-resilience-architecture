@@ -64,7 +64,6 @@ export default function SreAgentSlide({ index }) {
             </p>
           </div>
           <div className={styles.heroStack}>
-            <AgentBadge />
             <AgentChat />
           </div>
         </header>

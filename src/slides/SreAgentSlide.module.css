@@ -126,9 +126,9 @@
 }
 
 .chat {
-  width: 320px;
+  width: 460px;
   height: auto;
-  filter: drop-shadow(0 14px 30px color-mix(in srgb, var(--accent) 28%, transparent));
+  filter: drop-shadow(0 18px 40px color-mix(in srgb, var(--accent) 32%, transparent));
 }
 
 .chatLive {
