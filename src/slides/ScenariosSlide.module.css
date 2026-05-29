@@ -121,24 +121,86 @@
   font-weight: 600;
 }
 
+.triggerBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.triggerLabel {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--muted-foreground);
+}
+
 .cardTrigger {
   margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.5;
+  font-size: 0.88rem;
+  line-height: 1.4;
   color: var(--muted-foreground);
   font-style: italic;
 }
 
-.cardImpact {
+.bulletBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bulletGroupLabel {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--muted-foreground);
+}
+
+.bulletList {
+  list-style: none;
   margin: 0;
-  font-size: 1.05rem;
-  line-height: 1.55;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bulletItem {
+  position: relative;
+  padding-left: 14px;
+  font-size: 0.9rem;
+  line-height: 1.4;
   color: var(--foreground);
+}
+
+.bulletItem::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted-foreground) 70%, transparent);
+}
+
+.bulletItemAccent {
+  color: var(--accent);
+  font-weight: 500;
+}
+.bulletItemAccent::before {
+  background: var(--accent);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.bulletText {
+  display: inline;
 }
 
 .cardDefendBlock {
   margin: auto 0 0 0;
-  padding-top: 14px;
+  padding-top: 10px;
   border-top: 1px dashed var(--border);
   display: flex;
   flex-direction: column;
@@ -148,17 +210,9 @@
 .cardDefendLabel {
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  font-size: 0.68rem;
-  font-weight: 600;
+  font-size: 0.64rem;
+  font-weight: 700;
   color: var(--muted-foreground);
-}
-
-.cardDefend {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--accent);
-  font-weight: 500;
 }
 
 @keyframes scenariosFadeDown {
