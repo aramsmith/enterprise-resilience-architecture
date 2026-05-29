@@ -174,76 +174,89 @@ function AgentBadge() {
 }
 
 /**
- * AgentChat — stylised mock of an SRE Agent conversation panel, used
- * as the "this is what it looks like" visual. Static SVG, no external
- * assets, matches the dark theme + chapter accent.
+ * AgentChat — light Teams/Slack-style mock of an SRE Agent conversation.
+ * Light background + dark text reads instantly as a real chat product
+ * and contrasts strongly with the dark slide background.
  */
 function AgentChat() {
   return (
     <div className={styles.chatWrap} aria-hidden="true">
-      <svg className={styles.chat} viewBox="0 0 320 224">
+      <svg className={styles.chat} viewBox="0 0 360 264">
         <defs>
-          <linearGradient id="chatBg" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="var(--secondary)" stopOpacity="1" />
-            <stop offset="100%" stopColor="var(--surface-overlay)" stopOpacity="1" />
+          <linearGradient id="chatHeader" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#2563EB" />
+            <stop offset="100%" stopColor="#3B82F6" />
           </linearGradient>
-          <linearGradient id="chatStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="var(--accent)" />
-            <stop offset="100%" stopColor="var(--cyan)" />
-          </linearGradient>
+          <filter id="chatShadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2" floodColor="#000" floodOpacity="0.08" />
+          </filter>
         </defs>
 
-        {/* Panel */}
-        <rect x="0" y="0" width="320" height="224" rx="14" fill="url(#chatBg)" stroke="url(#chatStroke)" strokeOpacity="0.55" strokeWidth="1" />
+        {/* Panel surface (white) */}
+        <rect x="0" y="0" width="360" height="264" rx="14" fill="#FFFFFF" />
 
-        {/* Header bar */}
-        <rect x="0" y="0" width="320" height="30" rx="14" fill="var(--background)" fillOpacity="0.45" />
-        <rect x="0" y="20" width="320" height="10" fill="var(--background)" fillOpacity="0.45" />
-        <line x1="0" y1="30" x2="320" y2="30" stroke="var(--border)" strokeOpacity="0.7" />
+        {/* Top header bar (blue) */}
+        <path d="M0 14 a14 14 0 0 1 14 -14 h332 a14 14 0 0 1 14 14 v22 h-360 z" fill="url(#chatHeader)" />
 
-        {/* Copilot icon + title */}
-        <image href="/copilot-logo.svg" x="10" y="7" width="16" height="16" />
-        <text x="32" y="20" fontSize="10" fontWeight="800" letterSpacing="2.4" fill="var(--accent)">AZURE SRE AGENT</text>
+        {/* App icon (white square with copilot logo) */}
+        <rect x="12" y="9" width="20" height="20" rx="5" fill="#FFFFFF" />
+        <image href="/copilot-logo.svg" x="14" y="11" width="16" height="16" />
+        <text x="40" y="23" fontSize="11" fontWeight="700" fill="#FFFFFF" fontFamily="system-ui, -apple-system, sans-serif">Azure SRE Agent</text>
 
-        {/* Live status dot */}
-        <circle cx="298" cy="15" r="3.5" fill="#10B981" className={styles.chatLive} />
-        <text x="290" y="19" fontSize="7.5" fontWeight="700" letterSpacing="1.4" fill="#10B981" textAnchor="end">LIVE</text>
+        {/* Live indicator */}
+        <circle cx="328" cy="18" r="3.5" fill="#10B981" className={styles.chatLive} />
+        <text x="338" y="22" fontSize="9.5" fontWeight="600" fill="#D1FAE5" fontFamily="system-ui, -apple-system, sans-serif">Live</text>
 
-        {/* ALERT line (red) */}
-        <g transform="translate(0 46)">
-          <rect x="12" y="0" width="296" height="26" rx="8" fill="#FF4D6D" fillOpacity="0.16" stroke="#FF4D6D" strokeOpacity="0.55" strokeWidth="1" />
-          <text x="22" y="17" fontSize="9" fontWeight="800" letterSpacing="1.2" fill="#FF4D6D">⚠ P1 · LATENCY SPIKE · checkout-svc</text>
-          <text x="294" y="17" fontSize="8.5" fill="var(--muted-foreground)" textAnchor="end" fontFamily="ui-monospace, Menlo, monospace">02:14</text>
+        {/* Subtle channel/thread chip below header */}
+        <rect x="12" y="46" width="106" height="18" rx="4" fill="#F1F3F5" />
+        <text x="22" y="59" fontSize="9" fontWeight="600" fill="#52606D" fontFamily="system-ui, -apple-system, sans-serif">#prod-incidents</text>
+        <text x="348" y="59" fontSize="9" fill="#9AA5B1" textAnchor="end" fontFamily="ui-monospace, Menlo, monospace">02:14 CEST</text>
+
+        {/* Alert message (red) */}
+        <g transform="translate(0 74)">
+          <rect x="12" y="0" width="336" height="34" rx="8" fill="#FEF2F2" stroke="#FECACA" strokeWidth="1" />
+          <circle cx="26" cy="17" r="9" fill="#DC2626" />
+          <text x="26" y="21" textAnchor="middle" fontSize="11" fontWeight="800" fill="#FFFFFF" fontFamily="system-ui, -apple-system, sans-serif">!</text>
+          <text x="44" y="14" fontSize="10.5" fontWeight="800" fill="#991B1B" fontFamily="system-ui, -apple-system, sans-serif" letterSpacing="0.4">P1 · LATENCY SPIKE</text>
+          <text x="44" y="27" fontSize="10" fill="#7F1D1D" fontFamily="system-ui, -apple-system, sans-serif">checkout-svc · P99 exceeds SLO</text>
         </g>
 
-        {/* Agent reply bubble */}
-        <g transform="translate(0 84)">
-          <circle cx="20" cy="10" r="6" fill="var(--accent)" />
-          <text x="20" y="13" textAnchor="middle" fontSize="7.5" fontWeight="800" fill="var(--background)" fontFamily="system-ui, sans-serif">A</text>
-          <rect x="34" y="-2" width="274" height="56" rx="10" fill="var(--background)" fillOpacity="0.55" stroke="var(--border)" strokeOpacity="0.7" />
-          <text x="46" y="14" fontSize="9.5" fontWeight="700" fill="var(--foreground)">Likely cause: SQL pool at 92% saturation</text>
-          <text x="46" y="29" fontSize="8.5" fill="var(--muted-foreground)">Replicas at 4/8 · P99 climbing past SLO since 02:11</text>
-          <text x="46" y="44" fontSize="8.5" fill="var(--accent)" fontWeight="700">Suggested: scale AKS deployment to 8 replicas</text>
+        {/* Agent reply */}
+        <g transform="translate(0 118)">
+          {/* Avatar */}
+          <circle cx="22" cy="14" r="11" fill="#3B82F6" />
+          <image href="/copilot-logo.svg" x="13" y="5" width="18" height="18" />
+
+          {/* Name + timestamp line */}
+          <text x="40" y="11" fontSize="10.5" fontWeight="700" fill="#1F2933" fontFamily="system-ui, -apple-system, sans-serif">SRE Agent</text>
+          <text x="98" y="11" fontSize="9" fill="#9AA5B1" fontFamily="system-ui, -apple-system, sans-serif">just now</text>
+
+          {/* Message bubble */}
+          <rect x="40" y="18" width="306" height="62" rx="10" fill="#F1F5F9" />
+          <text x="52" y="33" fontSize="10.5" fontWeight="600" fill="#1F2933" fontFamily="system-ui, -apple-system, sans-serif">Likely cause: SQL pool at 92% saturation.</text>
+          <text x="52" y="48" fontSize="10" fill="#52606D" fontFamily="system-ui, -apple-system, sans-serif">Replicas 4 of 8 · P99 climbing since 02:11.</text>
+          <text x="52" y="65" fontSize="10" fontWeight="700" fill="#2563EB" fontFamily="system-ui, -apple-system, sans-serif">Suggested: scale AKS to 8 replicas.</text>
         </g>
 
-        {/* Action buttons */}
-        <g transform="translate(0 160)">
-          <rect x="12" y="0" width="120" height="26" rx="13" fill="#10B981" />
-          <text x="72" y="17" textAnchor="middle" fontSize="9" fontWeight="800" letterSpacing="1.2" fill="var(--background)" fontFamily="system-ui, sans-serif">▶ APPLY MITIGATION</text>
+        {/* Action buttons (well-spaced, no overlap) */}
+        <g transform="translate(0 210)">
+          <rect x="40" y="0" width="148" height="28" rx="6" fill="#10B981" />
+          <text x="114" y="18" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#FFFFFF" fontFamily="system-ui, -apple-system, sans-serif">▶ Apply mitigation</text>
 
-          <rect x="142" y="0" width="100" height="26" rx="13" fill="none" stroke="var(--accent)" strokeWidth="1.2" />
-          <text x="192" y="17" textAnchor="middle" fontSize="9" fontWeight="700" letterSpacing="1.2" fill="var(--accent)" fontFamily="system-ui, sans-serif">INVESTIGATE</text>
-
-          <text x="296" y="17" textAnchor="end" fontSize="8" fill="var(--muted-foreground)" fontFamily="ui-monospace, Menlo, monospace">confidence 0.84</text>
+          <rect x="196" y="0" width="104" height="28" rx="6" fill="#FFFFFF" stroke="#2563EB" strokeWidth="1.4" />
+          <text x="248" y="18" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#2563EB" fontFamily="system-ui, -apple-system, sans-serif">Investigate</text>
         </g>
 
-        {/* Typing dots */}
-        <g transform="translate(14 200)" className={styles.chatTyping}>
-          <circle cx="0" cy="0" r="2.4" fill="var(--accent)" />
-          <circle cx="9" cy="0" r="2.4" fill="var(--accent)" />
-          <circle cx="18" cy="0" r="2.4" fill="var(--accent)" />
+        {/* Confidence + typing on its own line */}
+        <g transform="translate(0 248)">
+          <g transform="translate(40 0)" className={styles.chatTyping}>
+            <circle cx="0" cy="-4" r="2.4" fill="#3B82F6" />
+            <circle cx="9" cy="-4" r="2.4" fill="#3B82F6" />
+            <circle cx="18" cy="-4" r="2.4" fill="#3B82F6" />
+          </g>
+          <text x="64" y="0" fontSize="9" fill="#9AA5B1" fontFamily="system-ui, -apple-system, sans-serif">Continuing investigation…</text>
+          <text x="348" y="0" textAnchor="end" fontSize="9" fill="#9AA5B1" fontFamily="ui-monospace, Menlo, monospace">confidence 0.84</text>
         </g>
-        <text x="42" y="204" fontSize="8" fill="var(--muted-foreground)">Continuing investigation…</text>
       </svg>
     </div>
   )
