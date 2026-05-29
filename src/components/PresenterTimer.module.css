@@ -1,7 +1,7 @@
 .timer {
   position: absolute;
   left: var(--space-10, 24px);
-  bottom: 40px;
+  bottom: 6px;
   z-index: calc(var(--z-bar, 50) + 1);
   display: inline-flex;
   align-items: center;
