@@ -1,5 +1,7 @@
 import { BottomBar, Editable, EditableList, Slide } from '@deckio/deck-engine'
+import { useEffect, useRef, useState } from 'react'
 import SlideCounter from '../components/SlideCounter.jsx'
+import { useSlideActive } from '../hooks/useSlideActive.js'
 import styles from './SreAgentSlide.module.css'
 
 const CARDS = [
@@ -64,7 +66,7 @@ export default function SreAgentSlide({ index }) {
             </p>
           </div>
           <div className={styles.heroStack}>
-            <AgentChat />
+            <AgentChat slideIndex={index} />
           </div>
         </header>
 
@@ -174,90 +176,202 @@ function AgentBadge() {
 }
 
 /**
- * AgentChat — light Teams/Slack-style mock of an SRE Agent conversation.
- * Light background + dark text reads instantly as a real chat product
- * and contrasts strongly with the dark slide background.
+ * AgentChat — interactive Teams-style mock. Clicking the green
+ * "Apply mitigation" button triggers a scripted resolution sequence
+ * that appears as fresh chat messages with auto-scroll.
+ * State resets each time the user returns to the slide.
  */
-function AgentChat() {
+function AgentChat({ slideIndex }) {
+  const { isActive, activations } = useSlideActive(slideIndex)
+  const [applied, setApplied] = useState(false)
+  const [steps, setSteps] = useState(0)
+  const scrollRef = useRef(null)
+  const timersRef = useRef([])
+
+  // Reset to fresh state every time the slide becomes active again
+  useEffect(() => {
+    setApplied(false)
+    setSteps(0)
+    timersRef.current.forEach((id) => clearTimeout(id))
+    timersRef.current = []
+  }, [activations])
+
+  // When applied, reveal resolution messages one-by-one
+  useEffect(() => {
+    if (!applied) return
+    const delays = [350, 1300, 2400, 3500, 4400]
+    delays.forEach((d, i) => {
+      const id = setTimeout(() => setSteps(i + 1), d)
+      timersRef.current.push(id)
+    })
+    return () => {
+      timersRef.current.forEach((id) => clearTimeout(id))
+      timersRef.current = []
+    }
+  }, [applied])
+
+  // Auto-scroll to bottom as new messages appear
+  useEffect(() => {
+    const el = scrollRef.current
+    if (!el) return
+    el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
+  }, [steps, applied])
+
+  const handleApply = () => {
+    if (applied) return
+    setApplied(true)
+  }
+
   return (
-    <div className={styles.chatWrap} aria-hidden="true">
-      <svg className={styles.chat} viewBox="0 0 360 264">
-        <defs>
-          <linearGradient id="chatHeader" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#2563EB" />
-            <stop offset="100%" stopColor="#3B82F6" />
-          </linearGradient>
-          <filter id="chatShadow" x="-10%" y="-10%" width="120%" height="120%">
-            <feDropShadow dx="0" dy="2" stdDeviation="2" floodColor="#000" floodOpacity="0.08" />
-          </filter>
-        </defs>
+    <div className={styles.chatWrap}>
+      <div className={styles.chat} role="region" aria-label="Azure SRE Agent chat preview">
+        {/* Header */}
+        <div className={styles.chatHeader}>
+          <span className={styles.chatAppIcon}>
+            <img src="/copilot-logo.svg" alt="" width="16" height="16" />
+          </span>
+          <span className={styles.chatTitle}>Azure SRE Agent</span>
+          <span className={styles.chatLive}>
+            <span className={styles.chatLiveDot} aria-hidden="true" />
+            Live
+          </span>
+        </div>
 
-        {/* Panel surface (white) */}
-        <rect x="0" y="0" width="360" height="264" rx="14" fill="#FFFFFF" />
+        {/* Body (scrolling) */}
+        <div className={styles.chatBody} ref={scrollRef}>
+          <div className={styles.chatMeta}>
+            <span className={styles.chatChannel}>#prod-incidents</span>
+            <span className={styles.chatTime}>02:14 CEST</span>
+          </div>
 
-        {/* Top header bar (blue) */}
-        <path d="M0 14 a14 14 0 0 1 14 -14 h332 a14 14 0 0 1 14 14 v22 h-360 z" fill="url(#chatHeader)" />
+          {/* Alert */}
+          <div className={styles.chatAlert}>
+            <span className={styles.chatAlertBadge} aria-hidden="true">!</span>
+            <div>
+              <div className={styles.chatAlertTitle}>P1 · LATENCY SPIKE</div>
+              <div className={styles.chatAlertSub}>checkout-svc · P99 exceeds SLO</div>
+            </div>
+          </div>
 
-        {/* App icon (white square with copilot logo) */}
-        <rect x="12" y="9" width="20" height="20" rx="5" fill="#FFFFFF" />
-        <image href="/copilot-logo.svg" x="14" y="11" width="16" height="16" />
-        <text x="40" y="23" fontSize="11" fontWeight="700" fill="#FFFFFF" fontFamily="system-ui, -apple-system, sans-serif">Azure SRE Agent</text>
+          {/* Initial agent triage */}
+          <ChatMessage author="SRE Agent" timestamp="just now">
+            <div>Likely cause: SQL pool at 92% saturation.</div>
+            <div className={styles.chatMuted}>Replicas 4 of 8 · P99 climbing since 02:11.</div>
+            <div className={styles.chatSuggest}>Suggested: scale AKS to 8 replicas.</div>
+          </ChatMessage>
 
-        {/* Live indicator */}
-        <circle cx="328" cy="18" r="3.5" fill="#10B981" className={styles.chatLive} />
-        <text x="338" y="22" fontSize="9.5" fontWeight="600" fill="#D1FAE5" fontFamily="system-ui, -apple-system, sans-serif">Live</text>
+          {/* Action row (only shown before apply) */}
+          {!applied && (
+            <div className={styles.chatActions}>
+              <button
+                type="button"
+                className={styles.chatBtnPrimary}
+                onClick={handleApply}
+              >
+                <span aria-hidden="true">▶</span> Apply mitigation
+              </button>
+              <button type="button" className={styles.chatBtnGhost}>
+                Investigate
+              </button>
+            </div>
+          )}
 
-        {/* Subtle channel/thread chip below header */}
-        <rect x="12" y="46" width="106" height="18" rx="4" fill="#F1F3F5" />
-        <text x="22" y="59" fontSize="9" fontWeight="600" fill="#52606D" fontFamily="system-ui, -apple-system, sans-serif">#prod-incidents</text>
-        <text x="348" y="59" fontSize="9" fill="#9AA5B1" textAnchor="end" fontFamily="ui-monospace, Menlo, monospace">02:14 CEST</text>
+          {/* After-apply sequence */}
+          {applied && (
+            <>
+              <ChatMessage author="aram.smith" timestamp="02:14" user>
+                <div>Apply mitigation ✓</div>
+              </ChatMessage>
 
-        {/* Alert message (red) */}
-        <g transform="translate(0 74)">
-          <rect x="12" y="0" width="336" height="34" rx="8" fill="#FEF2F2" stroke="#FECACA" strokeWidth="1" />
-          <circle cx="26" cy="17" r="9" fill="#DC2626" />
-          <text x="26" y="21" textAnchor="middle" fontSize="11" fontWeight="800" fill="#FFFFFF" fontFamily="system-ui, -apple-system, sans-serif">!</text>
-          <text x="44" y="14" fontSize="10.5" fontWeight="800" fill="#991B1B" fontFamily="system-ui, -apple-system, sans-serif" letterSpacing="0.4">P1 · LATENCY SPIKE</text>
-          <text x="44" y="27" fontSize="10" fill="#7F1D1D" fontFamily="system-ui, -apple-system, sans-serif">checkout-svc · P99 exceeds SLO</text>
-        </g>
+              {steps >= 1 && (
+                <ChatMessage author="SRE Agent" timestamp="02:14">
+                  <div className={styles.chatRunning}>
+                    <span className={styles.spinner} aria-hidden="true" />
+                    Applying mitigation — scaling AKS deployment <code>checkout-svc</code>: 4 → 8 replicas.
+                  </div>
+                </ChatMessage>
+              )}
 
-        {/* Agent reply */}
-        <g transform="translate(0 118)">
-          {/* Avatar */}
-          <circle cx="22" cy="14" r="11" fill="#3B82F6" />
-          <image href="/copilot-logo.svg" x="13" y="5" width="18" height="18" />
+              {steps >= 2 && (
+                <ChatMessage author="SRE Agent" timestamp="02:15">
+                  <div>New pods Ready (8 / 8). DB connection pool dropped to <strong>64%</strong>.</div>
+                </ChatMessage>
+              )}
 
-          {/* Name + timestamp line */}
-          <text x="40" y="11" fontSize="10.5" fontWeight="700" fill="#1F2933" fontFamily="system-ui, -apple-system, sans-serif">SRE Agent</text>
-          <text x="98" y="11" fontSize="9" fill="#9AA5B1" fontFamily="system-ui, -apple-system, sans-serif">just now</text>
+              {steps >= 3 && (
+                <ChatMessage author="SRE Agent" timestamp="02:16">
+                  <div>P99 latency returning to baseline (180 ms → 92 ms).</div>
+                </ChatMessage>
+              )}
 
-          {/* Message bubble */}
-          <rect x="40" y="18" width="306" height="62" rx="10" fill="#F1F5F9" />
-          <text x="52" y="33" fontSize="10.5" fontWeight="600" fill="#1F2933" fontFamily="system-ui, -apple-system, sans-serif">Likely cause: SQL pool at 92% saturation.</text>
-          <text x="52" y="48" fontSize="10" fill="#52606D" fontFamily="system-ui, -apple-system, sans-serif">Replicas 4 of 8 · P99 climbing since 02:11.</text>
-          <text x="52" y="65" fontSize="10" fontWeight="700" fill="#2563EB" fontFamily="system-ui, -apple-system, sans-serif">Suggested: scale AKS to 8 replicas.</text>
-        </g>
+              {steps >= 4 && (
+                <ChatMessage author="SRE Agent" timestamp="02:17" success>
+                  <div className={styles.chatSuccess}>
+                    <span className={styles.chatCheck} aria-hidden="true">✓</span>
+                    <strong>System healthy.</strong> Latency within SLO. No customer impact.
+                  </div>
+                </ChatMessage>
+              )}
 
-        {/* Action buttons (well-spaced, no overlap) */}
-        <g transform="translate(0 210)">
-          <rect x="40" y="0" width="148" height="28" rx="6" fill="#10B981" />
-          <text x="114" y="18" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#FFFFFF" fontFamily="system-ui, -apple-system, sans-serif">▶ Apply mitigation</text>
+              {steps >= 5 && (
+                <div className={styles.chatResolved}>
+                  <span className={styles.chatResolvedDot} aria-hidden="true" />
+                  Incident resolved in <strong>3m 12s</strong> · postmortem auto-drafted
+                </div>
+              )}
+            </>
+          )}
+        </div>
 
-          <rect x="196" y="0" width="104" height="28" rx="6" fill="#FFFFFF" stroke="#2563EB" strokeWidth="1.4" />
-          <text x="248" y="18" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#2563EB" fontFamily="system-ui, -apple-system, sans-serif">Investigate</text>
-        </g>
+        {/* Footer meta */}
+        <div className={styles.chatFooter}>
+          {!applied ? (
+            <>
+              <span className={styles.chatTyping} aria-hidden="true">
+                <span /><span /><span />
+              </span>
+              <span className={styles.chatFooterText}>Continuing investigation…</span>
+              <span className={styles.chatConfidence}>confidence 0.84</span>
+            </>
+          ) : steps < 5 ? (
+            <>
+              <span className={styles.chatTyping} aria-hidden="true">
+                <span /><span /><span />
+              </span>
+              <span className={styles.chatFooterText}>Executing mitigation…</span>
+              <span className={styles.chatConfidence}>auto-applied</span>
+            </>
+          ) : (
+            <>
+              <span className={styles.chatFooterText} style={{ color: '#10B981', fontWeight: 700 }}>✓ Resolved</span>
+              <span className={styles.chatConfidence}>confidence 0.97</span>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
 
-        {/* Confidence + typing on its own line */}
-        <g transform="translate(0 248)">
-          <g transform="translate(40 0)" className={styles.chatTyping}>
-            <circle cx="0" cy="-4" r="2.4" fill="#3B82F6" />
-            <circle cx="9" cy="-4" r="2.4" fill="#3B82F6" />
-            <circle cx="18" cy="-4" r="2.4" fill="#3B82F6" />
-          </g>
-          <text x="64" y="0" fontSize="9" fill="#9AA5B1" fontFamily="system-ui, -apple-system, sans-serif">Continuing investigation…</text>
-          <text x="348" y="0" textAnchor="end" fontSize="9" fill="#9AA5B1" fontFamily="ui-monospace, Menlo, monospace">confidence 0.84</text>
-        </g>
-      </svg>
+function ChatMessage({ author, timestamp, user, success, children }) {
+  return (
+    <div className={`${styles.chatMsg} ${user ? styles.chatMsgUser : ''} ${success ? styles.chatMsgSuccess : ''}`}>
+      <div className={`${styles.chatAvatar} ${user ? styles.chatAvatarUser : ''}`} aria-hidden="true">
+        {user ? (
+          <span className={styles.chatAvatarInitial}>A</span>
+        ) : (
+          <img src="/copilot-logo.svg" alt="" width="18" height="18" />
+        )}
+      </div>
+      <div className={styles.chatMsgBody}>
+        <div className={styles.chatMsgHead}>
+          <span className={styles.chatMsgAuthor}>{author}</span>
+          <span className={styles.chatMsgTime}>{timestamp}</span>
+        </div>
+        <div className={`${styles.chatBubble} ${user ? styles.chatBubbleUser : ''} ${success ? styles.chatBubbleSuccess : ''}`}>
+          {children}
+        </div>
+      </div>
     </div>
   )
 }
