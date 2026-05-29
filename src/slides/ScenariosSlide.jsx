@@ -95,7 +95,7 @@ export default function ScenariosSlide({ index }) {
               </div>
 
               <div className={styles.bulletBlock}>
-                <span className={styles.bulletGroupLabel} aria-hidden="true">Impact</span>
+                <span className={`${styles.bulletGroupLabel} ${styles.impactLabel}`} aria-hidden="true">Impact</span>
                 <ul className={styles.bulletList}>
                   {s.impact.map((b) => (
                     <li key={b.id} className={styles.bulletItem}>
