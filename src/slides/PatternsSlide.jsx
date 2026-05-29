@@ -150,12 +150,6 @@ export default function PatternsSlide({ index }) {
                 Pattern chosen by <strong>RTO &amp; RPO</strong> from the MIRP
               </Editable>
             </div>
-            <div className={`${styles.calloutItem} ${styles.calloutItemDont}`}>
-              <span className={styles.calloutMark} aria-hidden="true">✗</span>
-              <Editable as="span" id="patterns.calloutDont" className={styles.calloutItemText}>
-                <strong>Never</strong> chosen from a product catalog
-              </Editable>
-            </div>
           </div>
         </div>
       </div>

@@ -222,9 +222,8 @@
 }
 
 .calloutGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px 28px;
+  display: flex;
+  justify-content: center;
   align-items: center;
 }
 
