@@ -5,7 +5,12 @@ import styles from './PillarsSlide.module.css'
 const GOVERN = {
   id: 'govern',
   label: 'Govern & quantify',
-  body: 'Define what must survive. Set RTO, RPO, and MVC tiers. Name owners. Get exec sign-off on risk appetite.',
+  bullets: [
+    { id: 'survive', text: 'Define what must survive' },
+    { id: 'targets', text: 'Set RTO, RPO, and MVC tiers' },
+    { id: 'owners',  text: 'Name owners' },
+    { id: 'signoff', text: 'Get exec sign-off on risk appetite' },
+  ],
 }
 
 const LIFECYCLE = [
@@ -13,25 +18,45 @@ const LIFECYCLE = [
     id: 'prevent',
     label: 'Prevent',
     body: 'Reduce blast radius.',
-    practices: 'Hardening · Segmentation · Least privilege · Immutable infra',
+    practices: [
+      { id: 'p1', text: 'Hardening' },
+      { id: 'p2', text: 'Segmentation' },
+      { id: 'p3', text: 'Least privilege' },
+      { id: 'p4', text: 'Immutable infra' },
+    ],
   },
   {
     id: 'detect',
     label: 'Detect',
     body: 'See it early.',
-    practices: 'Telemetry · Anomaly detection · Identity risk · Integrity monitoring',
+    practices: [
+      { id: 'p1', text: 'Telemetry' },
+      { id: 'p2', text: 'Anomaly detection' },
+      { id: 'p3', text: 'Identity risk' },
+      { id: 'p4', text: 'Integrity monitoring' },
+    ],
   },
   {
     id: 'withstand',
     label: 'Withstand',
     body: 'Keep running through impact.',
-    practices: 'HA · Multi-region · Graceful degradation · Isolation',
+    practices: [
+      { id: 'p1', text: 'HA' },
+      { id: 'p2', text: 'Multi-region' },
+      { id: 'p3', text: 'Graceful degradation' },
+      { id: 'p4', text: 'Isolation' },
+    ],
   },
   {
     id: 'recover',
     label: 'Recover',
     body: 'Restore deliberately.',
-    practices: 'Immutable backups · Clean room · IR runbooks · Learn & improve',
+    practices: [
+      { id: 'p1', text: 'Immutable backups' },
+      { id: 'p2', text: 'Clean room' },
+      { id: 'p3', text: 'IR runbooks' },
+      { id: 'p4', text: 'Learn & improve' },
+    ],
   },
 ]
 
@@ -62,9 +87,15 @@ export default function PillarsSlide({ index }) {
           <Editable as="span" id={`pillars.${GOVERN.id}.label`} className={styles.governLabel}>
             {GOVERN.label}
           </Editable>
-          <Editable as="p" id={`pillars.${GOVERN.id}.body`} multiline className={styles.governBody}>
-            {GOVERN.body}
-          </Editable>
+          <ul className={styles.governBullets}>
+            {GOVERN.bullets.map((b) => (
+              <li key={b.id} className={styles.governBullet}>
+                <Editable as="span" id={`pillars.${GOVERN.id}.bullets.${b.id}`}>
+                  {b.text}
+                </Editable>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <EditableList
@@ -85,9 +116,15 @@ export default function PillarsSlide({ index }) {
               </Editable>
               <div className={styles.cardPracticesBlock}>
                 <span className={styles.cardPracticesLabel} aria-hidden="true">Key practices</span>
-                <Editable as="p" id={`pillars.${p.id}.practices`} multiline className={styles.cardPractices}>
-                  {p.practices}
-                </Editable>
+                <ul className={styles.cardPractices}>
+                  {p.practices.map((b) => (
+                    <li key={b.id} className={styles.cardPractice}>
+                      <Editable as="span" id={`pillars.${p.id}.practices.${b.id}`}>
+                        {b.text}
+                      </Editable>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </>
           )}
