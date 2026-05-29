@@ -6,32 +6,72 @@ const MVC_CARDS = [
   {
     id: 'people',
     label: 'People',
-    summary: 'Roles that must remain reachable, with out-of-band communications, decision authority, and succession.',
-    mustHave: 'Incident command · Executive sponsor · Safety lead · Business process owners',
+    summary: [
+      { id: 's1', text: 'Roles that must stay reachable' },
+      { id: 's2', text: 'Out-of-band comms & succession' },
+    ],
+    mustHave: [
+      { id: 'm1', text: 'Incident command' },
+      { id: 'm2', text: 'Executive sponsor' },
+      { id: 'm3', text: 'Safety lead' },
+      { id: 'm4', text: 'Process owners' },
+    ],
   },
   {
     id: 'processes',
     label: 'Processes',
-    summary: 'Non-negotiable business processes that continue even when normal operations are degraded.',
-    mustHave: 'Safety-critical operations · Customer support · Payments · Regulated reporting',
+    summary: [
+      { id: 's1', text: 'Non-negotiable business flows' },
+      { id: 's2', text: 'Run even when degraded' },
+    ],
+    mustHave: [
+      { id: 'm1', text: 'Safety-critical ops' },
+      { id: 'm2', text: 'Customer support' },
+      { id: 'm3', text: 'Payments' },
+      { id: 'm4', text: 'Regulated reporting' },
+    ],
   },
   {
     id: 'technology',
     label: 'Technology',
-    summary: 'Tiered systems mapped to those processes: Tier-0 is the MVC and recovers first. From that foundation, the rest of the organization is rebuilt.',
-    mustHave: 'Tier-0 first · Tier-1/2 later · Known dependencies · Tested runbooks',
+    summary: [
+      { id: 's1', text: 'Tiered systems mapped to processes' },
+      { id: 's2', text: 'Tier-0 recovers first; rest follows' },
+    ],
+    mustHave: [
+      { id: 'm1', text: 'Tier-0 first' },
+      { id: 'm2', text: 'Tier-1/2 later' },
+      { id: 'm3', text: 'Known dependencies' },
+      { id: 'm4', text: 'Tested runbooks' },
+    ],
   },
   {
     id: 'data',
     label: 'Data',
-    summary: 'Datasets whose integrity must be preserved, including the minimum recoverable state.',
-    mustHave: 'Golden records · Recovery points · Immutable copies · Integrity validation',
+    summary: [
+      { id: 's1', text: 'Datasets whose integrity must hold' },
+      { id: 's2', text: 'Minimum recoverable state' },
+    ],
+    mustHave: [
+      { id: 'm1', text: 'Golden records' },
+      { id: 'm2', text: 'Recovery points' },
+      { id: 'm3', text: 'Immutable copies' },
+      { id: 'm4', text: 'Integrity validation' },
+    ],
   },
   {
     id: 'financial',
-    label: 'Financial & Strategic Continuity',
-    summary: 'Preserves financial stability and strategic direction through the disruption.',
-    mustHave: 'Cash position · Insurance triggers · Stakeholder & board comms · Regulator reporting',
+    label: 'Financial & Strategic',
+    summary: [
+      { id: 's1', text: 'Preserve financial stability' },
+      { id: 's2', text: 'Hold strategic direction' },
+    ],
+    mustHave: [
+      { id: 'm1', text: 'Cash position' },
+      { id: 'm2', text: 'Insurance triggers' },
+      { id: 'm3', text: 'Board & stakeholder comms' },
+      { id: 'm4', text: 'Regulator reporting' },
+    ],
   },
 ]
 
@@ -75,22 +115,44 @@ export default function MvcSlide({ index }) {
               <Editable as="span" id={`mvc.cards.${item.id}.label`} className={styles.cardLabel}>
                 {item.label}
               </Editable>
-              <Editable as="p" id={`mvc.cards.${item.id}.summary`} multiline className={styles.cardSummary}>
-                {item.summary}
-              </Editable>
+
+              <ul className={styles.cardSummary}>
+                {item.summary.map((b) => (
+                  <li key={b.id} className={styles.cardSummaryItem}>
+                    <Editable as="span" id={`mvc.cards.${item.id}.summary.${b.id}`}>
+                      {b.text}
+                    </Editable>
+                  </li>
+                ))}
+              </ul>
+
               <div className={styles.cardMustHaveBlock}>
                 <span className={styles.cardMustHaveLabel} aria-hidden="true">Must include</span>
-                <Editable as="p" id={`mvc.cards.${item.id}.mustHave`} multiline className={styles.cardMustHave}>
-                  {item.mustHave}
-                </Editable>
+                <ul className={styles.cardMustHave}>
+                  {item.mustHave.map((b) => (
+                    <li key={b.id} className={styles.cardMustHaveItem}>
+                      <Editable as="span" id={`mvc.cards.${item.id}.mustHave.${b.id}`}>
+                        {b.text}
+                      </Editable>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </>
           )}
         </EditableList>
 
-        <Editable as="p" id="mvc.footerLine" className={styles.footerLine}>
-          Defined by the business; engineered by IT.
-        </Editable>
+        <div className={styles.footerBanner}>
+          <span className={styles.footerBannerLine} aria-hidden="true" />
+          <p className={styles.footerLine}>
+            <Editable as="span" id="mvc.footerLineA" className={styles.footerLineMuted}>Defined by</Editable>{' '}
+            <Editable as="span" id="mvc.footerLineB" className={styles.footerLineKey}>the business</Editable>
+            <Editable as="span" id="mvc.footerLineC" className={styles.footerLineMuted}>; engineered by</Editable>{' '}
+            <Editable as="span" id="mvc.footerLineD" className={styles.footerLineKey}>IT</Editable>
+            <Editable as="span" id="mvc.footerLineE" className={styles.footerLineMuted}>.</Editable>
+          </p>
+          <span className={styles.footerBannerLine} aria-hidden="true" />
+        </div>
       </div>
 
       <SlideCounter />
