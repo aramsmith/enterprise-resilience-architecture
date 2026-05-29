@@ -75,17 +75,25 @@
 }
 
 /* Hero badge */
-.badgeWrap {
+/* Hero stack: badge + chat panel */
+.heroStack {
   flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.badgeWrap {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .badge {
-  width: 200px;
-  height: 200px;
-  filter: drop-shadow(0 16px 36px color-mix(in srgb, var(--accent) 32%, transparent));
+  width: 130px;
+  height: 130px;
+  filter: drop-shadow(0 12px 28px color-mix(in srgb, var(--accent) 32%, transparent));
 }
 
 .badgeHalo {
@@ -108,6 +116,42 @@
 
 .badgeLogo {
   filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 50%, transparent));
+}
+
+/* Mock chat screen */
+.chatWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chat {
+  width: 320px;
+  height: auto;
+  filter: drop-shadow(0 14px 30px color-mix(in srgb, var(--accent) 28%, transparent));
+}
+
+.chatLive {
+  animation: chatLivePulse 1.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes chatLivePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.55; transform: scale(0.85); }
+}
+
+.chatTyping circle {
+  animation: chatTypingDot 1.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.chatTyping circle:nth-child(2) { animation-delay: 200ms; }
+.chatTyping circle:nth-child(3) { animation-delay: 400ms; }
+
+@keyframes chatTypingDot {
+  0%, 100% { opacity: 0.3; }
+  50%      { opacity: 1; }
 }
 
 /* Cards */
@@ -254,5 +298,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .badgeHalo { animation: none; }
+  .badgeHalo,
+  .chatLive,
+  .chatTyping circle { animation: none; }
 }
