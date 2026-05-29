@@ -1,0 +1,7 @@
+/* Override the engine's BottomBar to center its text. Targets the CSS-module
+   hashed class pattern (_bar_xxxxx_) since the engine doesn't expose a
+   stable class name. */
+
+.slide > div[class*="_bar_"] {
+  justify-content: center;
+}

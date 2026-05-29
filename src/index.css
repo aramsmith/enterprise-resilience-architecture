@@ -2,3 +2,4 @@
 @import '@deckio/deck-engine/themes/dark.css';
 @import './styles/chapters.css';
 @import './styles/slide-reveals.css';
+@import './styles/bottom-bar.css';
