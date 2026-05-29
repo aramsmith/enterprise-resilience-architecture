@@ -142,9 +142,21 @@ export default function PatternsSlide({ index }) {
         </div>
 
         <div className={styles.callout}>
-          <Editable as="p" id="patterns.callout" multiline className={styles.calloutText}>
-            Pattern selection driven by RTO/RPO from the MIRP — not by product catalogs.
-          </Editable>
+          <span className={styles.calloutLabel} aria-hidden="true">Selection rule</span>
+          <div className={styles.calloutGrid}>
+            <div className={`${styles.calloutItem} ${styles.calloutItemDo}`}>
+              <span className={styles.calloutMark} aria-hidden="true">✓</span>
+              <Editable as="span" id="patterns.calloutDo" className={styles.calloutItemText}>
+                Pattern chosen by <strong>RTO &amp; RPO</strong> from the MIRP
+              </Editable>
+            </div>
+            <div className={`${styles.calloutItem} ${styles.calloutItemDont}`}>
+              <span className={styles.calloutMark} aria-hidden="true">✗</span>
+              <Editable as="span" id="patterns.calloutDont" className={styles.calloutItemText}>
+                <strong>Never</strong> chosen from a product catalog
+              </Editable>
+            </div>
+          </div>
         </div>
       </div>
 
