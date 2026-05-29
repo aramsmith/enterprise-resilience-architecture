@@ -16,9 +16,9 @@ export const TRACKED_CHAPTERS = [CHAPTERS.protect, CHAPTERS.recover, CHAPTERS.im
 const CHAPTER_RANGES = [
   { start: 0,  end: 2,  chapter: CHAPTERS.intro },
   { start: 2,  end: 8,  chapter: CHAPTERS.protect },
-  { start: 8,  end: 17, chapter: CHAPTERS.recover },
-  { start: 17, end: 20, chapter: CHAPTERS.improve },
-  { start: 20, end: 21, chapter: CHAPTERS.outro },
+  { start: 8,  end: 18, chapter: CHAPTERS.recover },
+  { start: 18, end: 21, chapter: CHAPTERS.improve },
+  { start: 21, end: 22, chapter: CHAPTERS.outro },
 ]
 
 export function getChapter(index) {

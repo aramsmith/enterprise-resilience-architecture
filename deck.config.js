@@ -20,6 +20,7 @@ import ProtectDividerSlide from './src/slides/ProtectDividerSlide.jsx'
 import RecoverDividerSlide from './src/slides/RecoverDividerSlide.jsx'
 import ImproveDividerSlide from './src/slides/ImproveDividerSlide.jsx'
 import SwitchboardSlide from './src/slides/SwitchboardSlide.jsx'
+import SreAgentSlide from './src/slides/SreAgentSlide.jsx'
 
 export default {
   id: 'enterprise-resilience-architecture',
@@ -54,6 +55,7 @@ export default {
     BccBackupSlide,
     BccAsrSlide,
     IdentityResilienceSlide,
+    SreAgentSlide,
     ImproveDividerSlide,
     AiOpsSlide,
     ClosingSlide,

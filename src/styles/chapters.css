@@ -32,7 +32,7 @@
   --cyan: var(--ch-protect-deep);
 }
 
-/* Recover — slides 8..16 (RecoverDivider..IdentityResilience) */
+/* Recover — slides 8..17 (RecoverDivider..SreAgent, inclusive of new SRE Agent slide) */
 .slide[data-slide="8"],
 .slide[data-slide="9"],
 .slide[data-slide="10"],
@@ -41,24 +41,25 @@
 .slide[data-slide="13"],
 .slide[data-slide="14"],
 .slide[data-slide="15"],
-.slide[data-slide="16"] {
+.slide[data-slide="16"],
+.slide[data-slide="17"] {
   --accent: var(--ch-recover);
   --accent-soft: var(--ch-recover-soft);
   --green: var(--ch-recover-light);
   --cyan: var(--ch-recover-deep);
 }
 
-/* Improve — slides 17..19 (ImproveDivider, AiOps, Closing) */
-.slide[data-slide="17"],
+/* Improve — slides 18..20 (ImproveDivider, AiOps, Closing) */
 .slide[data-slide="18"],
-.slide[data-slide="19"] {
+.slide[data-slide="19"],
+.slide[data-slide="20"] {
   --accent: var(--ch-improve);
   --accent-soft: var(--ch-improve-soft);
   --green: var(--ch-improve-bright);
   --cyan: var(--ch-improve-deep);
 }
 
-/* Slides 0, 1, 20 keep the original deck accent (#49C5B1) */
+/* Slides 0, 1, 21 keep the original deck accent (#49C5B1) */
 
 /* Legacy: also support class-based chapter scoping for any code that still applies it */
 .slide.chapter-protect { --accent: var(--ch-protect); --accent-soft: var(--ch-protect-soft); --green: var(--ch-protect-warm); --cyan: var(--ch-protect-deep); }

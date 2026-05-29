@@ -7,17 +7,17 @@ const listeners = new Set()
 let cache = null
 // Tools-slide indices (e.g. switchboard) are excluded from "presentable"
 // counts so the UI doesn't show "1 hidden" for the always-hidden switchboard.
-const TOOL_INDICES = new Set([21])
+const TOOL_INDICES = new Set([22])
 
 function load() {
   if (cache) return cache
   try {
     const raw = typeof window !== 'undefined' ? window.localStorage.getItem(KEY) : null
     cache = new Set(raw ? JSON.parse(raw) : [])
-    // On first load ever, auto-hide the switchboard slide (index 21)
+    // On first load ever, auto-hide the switchboard slide (now at index 22)
     // so it doesn't appear during arrow-key presentation.
     if (typeof window !== 'undefined' && !window.localStorage.getItem(FIRST_LOAD_KEY)) {
-      cache.add(21)
+      cache.add(22)
       window.localStorage.setItem(FIRST_LOAD_KEY, '1')
       try { window.localStorage.setItem(KEY, JSON.stringify([...cache])) } catch { /* ignore */ }
     }
