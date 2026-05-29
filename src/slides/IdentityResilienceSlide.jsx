@@ -194,9 +194,10 @@ export default function IdentityResilienceSlide({ index }) {
         </EditableList>
 
         <div className={styles.callout}>
+          <span className={styles.calloutLabel} aria-hidden="true">Drill scenario zero</span>
           <p className={styles.calloutText}>
             <Editable as="span" id="identityResilience.calloutA" className={styles.calloutA}>
-              Scenario zero in every recovery drill:
+              The first scenario every drill must answer:
             </Editable>{' '}
             <Editable as="span" id="identityResilience.calloutB" className={styles.calloutB}>
               no one can sign in.
