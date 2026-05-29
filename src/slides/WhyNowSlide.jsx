@@ -5,16 +5,19 @@ import styles from './WhyNowSlide.module.css'
 
 const POINTS = [
   {
-    id: 'mvc',
-    body: 'Enterprise Recovery keeps the business running as a Minimum Viable Company (MVC) when the worst happens.',
+    id: 'threats',
+    label: 'Threats converge',
+    body: 'Ransomware, regulation, and geopolitics now hit the same Azure footprint at once.',
   },
   {
-    id: 'risk',
-    body: 'Ransomware, regulatory pressure, and geopolitical shocks no longer arrive one at a time — they converge on the same Azure footprint.',
+    id: 'mvc',
+    label: 'MVC is the goal',
+    body: 'Keep the business running as a Minimum Viable Company when the worst happens.',
   },
   {
     id: 'survival',
-    body: 'Sustaining critical functions is operational, financial, and strategic survival — not an IT concern.',
+    label: 'Survival, not IT',
+    body: 'Sustaining critical functions is operational, financial, and strategic — owned by the business.',
   },
 ]
 
@@ -89,9 +92,14 @@ export default function WhyNowSlide({ index }) {
           {(p, i) => (
             <>
               <span className={styles.pointNum} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <Editable as="p" id={`whyNow.points.${p.id}.body`} multiline className={styles.pointBody}>
-                {p.body}
-              </Editable>
+              <div className={styles.pointText}>
+                <Editable as="span" id={`whyNow.points.${p.id}.label`} className={styles.pointLabel}>
+                  {p.label}
+                </Editable>
+                <Editable as="span" id={`whyNow.points.${p.id}.body`} multiline className={styles.pointBody}>
+                  {p.body}
+                </Editable>
+              </div>
             </>
           )}
         </EditableList>

@@ -217,8 +217,27 @@
 .pointBody {
   margin: 0;
   color: var(--foreground);
-  font-size: 1.05rem;
-  line-height: 1.5;
+  font-size: 1.0rem;
+  line-height: 1.45;
+  font-weight: 400;
+}
+
+.pointText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.pointLabel {
+  display: inline-block;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  line-height: 1.2;
 }
 
 @keyframes whyNowFadeDown {
