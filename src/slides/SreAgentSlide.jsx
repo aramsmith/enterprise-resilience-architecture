@@ -136,7 +136,7 @@ function AgentChat({ slideIndex }) {
   // When applied, reveal resolution messages one-by-one
   useEffect(() => {
     if (!applied) return
-    const delays = [350, 1300, 2400, 3500, 4400]
+    const delays = [350, 1300, 2400, 3500, 4400, 5400]
     delays.forEach((d, i) => {
       const id = setTimeout(() => setSteps(i + 1), d)
       timersRef.current.push(id)
@@ -147,8 +147,11 @@ function AgentChat({ slideIndex }) {
     }
   }, [applied])
 
-  // Auto-scroll to bottom as new messages appear
+  // Auto-scroll to bottom as new messages appear (only after the user
+  // has clicked Apply — keep the initial frame anchored at the top so
+  // the channel meta and alert remain visible).
   useEffect(() => {
+    if (!applied) return
     const el = scrollRef.current
     if (!el) return
     el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
@@ -185,16 +188,18 @@ function AgentChat({ slideIndex }) {
           <div className={styles.chatAlert}>
             <span className={styles.chatAlertBadge} aria-hidden="true">!</span>
             <div>
-              <div className={styles.chatAlertTitle}>P1 · COSMOS DB THROTTLING</div>
-              <div className={styles.chatAlertSub}>orders-prod · 429 rate climbing past SLO</div>
+              <div className={styles.chatAlertTitle}>P1 · HTTP 500 SPIKE</div>
+              <div className={styles.chatAlertSub}>orders-api · 500s climbing past SLO since 02:11</div>
             </div>
           </div>
 
           {/* Initial agent triage */}
           <ChatMessage author="SRE Agent" timestamp="just now">
-            <div>Root cause: <strong>RU/s saturated</strong> on <code>orders-prod</code>.</div>
-            <div className={styles.chatMuted}>Provisioned 4,000 RU/s · demand peaking ~6,800 · hot partition <code>tenant-acme</code> = 62% of traffic.</div>
-            <div className={styles.chatSuggest}>Suggested: raise autoscale max from 4K → 10K RU/s.</div>
+            <div>Root cause: <strong>Cosmos DB role assignment missing</strong> for the workload identity.</div>
+            <div className={styles.chatMuted}>
+              App logs: <code>403 Forbidden</code> on every Cosmos call · change-tracking shows Bicep deploy <code>orders-infra</code> at 02:09 removed <code>cosmosRoleAssignment</code> · pod restart at 02:10 cleared the cached UAMI token, so fresh requests hit the RBAC gap.
+            </div>
+            <div className={styles.chatSuggest}>Suggested: recreate <em>Cosmos DB Built-in Data Contributor</em> for UAMI <code>orders-api-uami</code> on <code>orders-db</code>.</div>
           </ChatMessage>
 
           {/* Action row (only shown before apply) */}
@@ -224,20 +229,20 @@ function AgentChat({ slideIndex }) {
                 <ChatMessage author="SRE Agent" timestamp="02:14">
                   <div className={styles.chatRunning}>
                     <span className={styles.spinner} aria-hidden="true" />
-                    Scaling Cosmos DB <code>orders-prod</code> autoscale: 4,000 → 10,000 RU/s.
+                    Creating role assignment — <code>Data Contributor</code> → <code>orders-api-uami</code> → <code>orders-db</code>.
                   </div>
                 </ChatMessage>
               )}
 
               {steps >= 2 && (
                 <ChatMessage author="SRE Agent" timestamp="02:15">
-                  <div>New capacity provisioned. 429 rate dropping <strong>18% → 2%</strong>.</div>
+                  <div>Assignment active. Rolling pod restart on <code>orders-api</code> to refresh the UAMI token cache (0 / 4).</div>
                 </ChatMessage>
               )}
 
               {steps >= 3 && (
                 <ChatMessage author="SRE Agent" timestamp="02:16">
-                  <div>P99 read latency recovering (<strong>380 ms → 28 ms</strong>).</div>
+                  <div>403 rate dropping <strong>94% → 0%</strong>. HTTP 500s returning to baseline.</div>
                 </ChatMessage>
               )}
 
@@ -245,7 +250,7 @@ function AgentChat({ slideIndex }) {
                 <ChatMessage author="SRE Agent" timestamp="02:17" success>
                   <div className={styles.chatSuccess}>
                     <span className={styles.chatCheck} aria-hidden="true">✓</span>
-                    <strong>System healthy.</strong> Throttling cleared. No customer impact.
+                    <strong>System healthy.</strong> Auth restored. No data loss.
                   </div>
                 </ChatMessage>
               )}
@@ -253,7 +258,57 @@ function AgentChat({ slideIndex }) {
               {steps >= 5 && (
                 <div className={styles.chatResolved}>
                   <span className={styles.chatResolvedDot} aria-hidden="true" />
-                  Incident resolved in <strong>2m 47s</strong> · postmortem auto-drafted · hot-partition follow-up filed
+                  Incident resolved in <strong>3m 04s</strong> · postmortem auto-drafted · Bicep guardrail PR opened to prevent role-assignment drift
+                </div>
+              )}
+
+              {steps >= 6 && (
+                <div className={styles.rcaCard} aria-label="Root cause analysis">
+                  <div className={styles.rcaHeader}>
+                    <span className={styles.rcaTitle}>ROOT CAUSE ANALYSIS</span>
+                    <span className={styles.rcaConfidence}>CONFIDENCE: HIGH</span>
+                  </div>
+
+                  <div className={styles.rcaSection}>
+                    <div className={styles.rcaLabel}>Problem</div>
+                    <div className={styles.rcaText}>HTTP 500 errors on <code>GET /items</code> endpoint</div>
+                  </div>
+
+                  <div className={styles.rcaSection}>
+                    <div className={styles.rcaLabel}>Root cause</div>
+                    <div className={styles.rcaText}>
+                      Managed identity <code>srelab-identity</code> lost permission to Cosmos DB
+                    </div>
+                  </div>
+
+                  <div className={styles.rcaSection}>
+                    <div className={styles.rcaLabel}>Why</div>
+                    <ul className={styles.rcaList}>
+                      <li>Commit <code>abc123</code> removed the role assignment for Cosmos DB Data Reader</li>
+                      <li>Bicep deployed without the <code>roleAssignment</code> block</li>
+                      <li>App's <code>DefaultAzureCredential</code> can no longer authenticate to Cosmos DB</li>
+                    </ul>
+                  </div>
+
+                  <div className={styles.rcaSection}>
+                    <div className={styles.rcaLabel}>Evidence</div>
+                    <ol className={styles.rcaList}>
+                      <li>Pod logs: <code>403 Forbidden — user does not have permission</code></li>
+                      <li>Deployment timeline: role removal → Bicep deploy → app failures</li>
+                      <li>Git history: role assignment present in previous version</li>
+                      <li>Application Insights: 100% error rate on <code>/items</code> after deploy</li>
+                    </ol>
+                  </div>
+
+                  <div className={styles.rcaSection}>
+                    <div className={styles.rcaLabel}>Impact</div>
+                    <ul className={styles.rcaList}>
+                      <li>All requests to <code>/items</code> returned HTTP 500</li>
+                      <li>App could not read or write data</li>
+                      <li>Workload identity authentication failing</li>
+                      <li>Users unable to access the application</li>
+                    </ul>
+                  </div>
                 </div>
               )}
             </>
