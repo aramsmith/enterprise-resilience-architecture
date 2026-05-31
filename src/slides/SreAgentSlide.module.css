@@ -277,14 +277,16 @@
   width: 26px;
   height: 26px;
   border-radius: 999px;
-  background: #3B82F6;
+  background: #FFFFFF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
+  box-shadow: 0 0 0 1px #E2E8F0;
 }
 .chatAvatarUser {
   background: #6366F1;
+  box-shadow: none;
 }
 .chatAvatarInitial {
   color: #FFFFFF;

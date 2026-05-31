@@ -118,69 +118,6 @@ export default function SreAgentSlide({ index }) {
   )
 }
 
-function AgentBadge() {
-  return (
-    <div className={styles.badgeWrap} aria-hidden="true">
-      <svg className={styles.badge} viewBox="0 0 220 220">
-        <defs>
-          <radialGradient id="sreHalo" cx="50%" cy="50%" r="55%">
-            <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.5" />
-            <stop offset="60%" stopColor="var(--accent)" stopOpacity="0.08" />
-            <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="sreCore" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="var(--accent)" />
-            <stop offset="100%" stopColor="var(--cyan)" />
-          </linearGradient>
-        </defs>
-
-        <circle cx="110" cy="110" r="100" fill="url(#sreHalo)" className={styles.badgeHalo} />
-
-        <circle cx="110" cy="110" r="78" fill="none" stroke="var(--accent)" strokeOpacity="0.55" strokeWidth="1.4" strokeDasharray="2 6" />
-        <circle cx="110" cy="110" r="62" fill="none" stroke="var(--accent)" strokeOpacity="0.4" strokeWidth="1" />
-
-        <polygon
-          points="110,38 168,72 168,148 110,182 52,148 52,72"
-          fill="url(#sreCore)"
-          fillOpacity="0.18"
-          stroke="url(#sreCore)"
-          strokeWidth="1.8"
-          className={styles.badgeCore}
-        />
-
-        <g className={styles.badgeNodes}>
-          <circle cx="110" cy="32" r="4" fill="var(--accent)" />
-          <circle cx="178" cy="74" r="4" fill="var(--accent)" />
-          <circle cx="178" cy="146" r="4" fill="var(--accent)" />
-          <circle cx="110" cy="188" r="4" fill="var(--accent)" />
-          <circle cx="42" cy="146" r="4" fill="var(--accent)" />
-          <circle cx="42" cy="74" r="4" fill="var(--accent)" />
-        </g>
-
-        <g transform="translate(110 110)">
-          <circle r="32" fill="var(--background)" stroke="url(#sreCore)" strokeWidth="1.6" />
-          <image
-            href="/copilot-logo.svg"
-            x="-22"
-            y="-22"
-            width="44"
-            height="44"
-            className={styles.badgeLogo}
-          />
-        </g>
-
-        <text x="110" y="210" textAnchor="middle" fontSize="9" fontWeight="800" letterSpacing="2.4" fill="var(--accent)">AZURE · SRE AGENT</text>
-      </svg>
-    </div>
-  )
-}
-
-/**
- * AgentChat — interactive Teams-style mock. Clicking the green
- * "Apply mitigation" button triggers a scripted resolution sequence
- * that appears as fresh chat messages with auto-scroll.
- * State resets each time the user returns to the slide.
- */
 function AgentChat({ slideIndex }) {
   const { isActive, activations } = useSlideActive(slideIndex)
   const [applied, setApplied] = useState(false)
@@ -228,7 +165,7 @@ function AgentChat({ slideIndex }) {
         {/* Header */}
         <div className={styles.chatHeader}>
           <span className={styles.chatAppIcon}>
-            <img src="/copilot-logo.svg" alt="" width="16" height="16" />
+            <img src="/azure-sre-agent.png" alt="" width="20" height="20" />
           </span>
           <span className={styles.chatTitle}>Azure SRE Agent</span>
           <span className={styles.chatLive}>
@@ -248,16 +185,16 @@ function AgentChat({ slideIndex }) {
           <div className={styles.chatAlert}>
             <span className={styles.chatAlertBadge} aria-hidden="true">!</span>
             <div>
-              <div className={styles.chatAlertTitle}>P1 · LATENCY SPIKE</div>
-              <div className={styles.chatAlertSub}>checkout-svc · P99 exceeds SLO</div>
+              <div className={styles.chatAlertTitle}>P1 · COSMOS DB THROTTLING</div>
+              <div className={styles.chatAlertSub}>orders-prod · 429 rate climbing past SLO</div>
             </div>
           </div>
 
           {/* Initial agent triage */}
           <ChatMessage author="SRE Agent" timestamp="just now">
-            <div>Likely cause: SQL pool at 92% saturation.</div>
-            <div className={styles.chatMuted}>Replicas 4 of 8 · P99 climbing since 02:11.</div>
-            <div className={styles.chatSuggest}>Suggested: scale AKS to 8 replicas.</div>
+            <div>Root cause: <strong>RU/s saturated</strong> on <code>orders-prod</code>.</div>
+            <div className={styles.chatMuted}>Provisioned 4,000 RU/s · demand peaking ~6,800 · hot partition <code>tenant-acme</code> = 62% of traffic.</div>
+            <div className={styles.chatSuggest}>Suggested: raise autoscale max from 4K → 10K RU/s.</div>
           </ChatMessage>
 
           {/* Action row (only shown before apply) */}
@@ -287,20 +224,20 @@ function AgentChat({ slideIndex }) {
                 <ChatMessage author="SRE Agent" timestamp="02:14">
                   <div className={styles.chatRunning}>
                     <span className={styles.spinner} aria-hidden="true" />
-                    Applying mitigation — scaling AKS deployment <code>checkout-svc</code>: 4 → 8 replicas.
+                    Scaling Cosmos DB <code>orders-prod</code> autoscale: 4,000 → 10,000 RU/s.
                   </div>
                 </ChatMessage>
               )}
 
               {steps >= 2 && (
                 <ChatMessage author="SRE Agent" timestamp="02:15">
-                  <div>New pods Ready (8 / 8). DB connection pool dropped to <strong>64%</strong>.</div>
+                  <div>New capacity provisioned. 429 rate dropping <strong>18% → 2%</strong>.</div>
                 </ChatMessage>
               )}
 
               {steps >= 3 && (
                 <ChatMessage author="SRE Agent" timestamp="02:16">
-                  <div>P99 latency returning to baseline (180 ms → 92 ms).</div>
+                  <div>P99 read latency recovering (<strong>380 ms → 28 ms</strong>).</div>
                 </ChatMessage>
               )}
 
@@ -308,7 +245,7 @@ function AgentChat({ slideIndex }) {
                 <ChatMessage author="SRE Agent" timestamp="02:17" success>
                   <div className={styles.chatSuccess}>
                     <span className={styles.chatCheck} aria-hidden="true">✓</span>
-                    <strong>System healthy.</strong> Latency within SLO. No customer impact.
+                    <strong>System healthy.</strong> Throttling cleared. No customer impact.
                   </div>
                 </ChatMessage>
               )}
@@ -316,7 +253,7 @@ function AgentChat({ slideIndex }) {
               {steps >= 5 && (
                 <div className={styles.chatResolved}>
                   <span className={styles.chatResolvedDot} aria-hidden="true" />
-                  Incident resolved in <strong>3m 12s</strong> · postmortem auto-drafted
+                  Incident resolved in <strong>2m 47s</strong> · postmortem auto-drafted · hot-partition follow-up filed
                 </div>
               )}
             </>
@@ -331,7 +268,7 @@ function AgentChat({ slideIndex }) {
                 <span /><span /><span />
               </span>
               <span className={styles.chatFooterText}>Continuing investigation…</span>
-              <span className={styles.chatConfidence}>confidence 0.84</span>
+              <span className={styles.chatConfidence}>confidence 0.86</span>
             </>
           ) : steps < 5 ? (
             <>
@@ -360,7 +297,7 @@ function ChatMessage({ author, timestamp, user, success, children }) {
         {user ? (
           <span className={styles.chatAvatarInitial}>A</span>
         ) : (
-          <img src="/copilot-logo.svg" alt="" width="18" height="18" />
+          <img src="/azure-sre-agent.png" alt="" width="22" height="22" />
         )}
       </div>
       <div className={styles.chatMsgBody}>
