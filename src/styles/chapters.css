@@ -8,10 +8,11 @@
   --ch-protect-deep: #EA580C;   /* orange */
   --ch-protect-soft: rgba(245, 158, 11, 0.18);
 
-  --ch-recover: #3B82F6;        /* blue */
-  --ch-recover-light: #60A5FA;  /* light blue */
-  --ch-recover-deep: #2563EB;   /* deep blue */
-  --ch-recover-soft: rgba(59, 130, 246, 0.18);
+  --ch-recover: #60A5FA;        /* brighter blue (was #3B82F6) */
+  --ch-recover-light: #93C5FD;  /* sky blue (was #60A5FA) */
+  --ch-recover-deep: #38BDF8;   /* bright cyan-blue (was #2563EB) */
+  --ch-recover-soft: rgba(96, 165, 250, 0.22);
+  --ch-recover-muted: #B6C5DD;  /* lifted grey for body text on recover slides */
 
   --ch-improve: #10B981;        /* emerald */
   --ch-improve-bright: #34D399; /* bright green */
@@ -47,6 +48,7 @@
   --accent-soft: var(--ch-recover-soft);
   --green: var(--ch-recover-light);
   --cyan: var(--ch-recover-deep);
+  --muted-foreground: var(--ch-recover-muted);
 }
 
 /* Improve — slides 18..20 (ImproveDivider, AiOps, Closing) */
@@ -63,7 +65,7 @@
 
 /* Legacy: also support class-based chapter scoping for any code that still applies it */
 .slide.chapter-protect { --accent: var(--ch-protect); --accent-soft: var(--ch-protect-soft); --green: var(--ch-protect-warm); --cyan: var(--ch-protect-deep); }
-.slide.chapter-recover { --accent: var(--ch-recover); --accent-soft: var(--ch-recover-soft); --green: var(--ch-recover-light); --cyan: var(--ch-recover-deep); }
+.slide.chapter-recover { --accent: var(--ch-recover); --accent-soft: var(--ch-recover-soft); --green: var(--ch-recover-light); --cyan: var(--ch-recover-deep); --muted-foreground: var(--ch-recover-muted); }
 .slide.chapter-improve { --accent: var(--ch-improve); --accent-soft: var(--ch-improve-soft); --green: var(--ch-improve-bright); --cyan: var(--ch-improve-deep); }
 
 
