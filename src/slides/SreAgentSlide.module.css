@@ -53,9 +53,12 @@
   margin: 0;
   font-size: clamp(28px, 2.6vw, 38px);
   line-height: 1.1;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: -0.6px;
-  color: var(--foreground);
+  color: #FFFFFF;
+  text-shadow:
+    0 0 22px color-mix(in srgb, var(--accent) 35%, transparent),
+    0 0 1px rgba(255, 255, 255, 0.6);
 }
 
 .lead {
