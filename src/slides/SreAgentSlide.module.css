@@ -22,7 +22,7 @@
   z-index: 10;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
 }
 
 /* Header */
@@ -196,7 +196,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  max-height: 290px;
+  max-height: 420px;
   overflow-y: auto;
   scroll-behavior: smooth;
 }
@@ -495,7 +495,7 @@
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 12px;
 }
 
 .card {
@@ -507,8 +507,8 @@
     color-mix(in srgb, var(--surface-overlay) 70%, transparent)
   );
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 18px 20px;
+  border-radius: 14px;
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -527,12 +527,13 @@
 .cardHead {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 8px;
+  margin-bottom: 2px;
 }
 
 .cardNumber {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 1.4rem;
+  font-size: 1.05rem;
   font-weight: 800;
   letter-spacing: -0.5px;
   color: color-mix(in srgb, var(--accent) 75%, white 25%);
@@ -542,8 +543,8 @@
 .cardLabel {
   margin: 0;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 0.88rem;
+  letter-spacing: 0.12em;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--accent);
 }
@@ -554,27 +555,27 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .bulletItem {
   position: relative;
-  padding-left: 16px;
+  padding-left: 14px;
   color: var(--foreground);
-  font-size: 0.94rem;
-  line-height: 1.4;
+  font-size: 0.82rem;
+  line-height: 1.32;
 }
 
 .bulletItem::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 0.58em;
-  width: 6px;
-  height: 6px;
+  top: 0.52em;
+  width: 5px;
+  height: 5px;
   border-radius: 999px;
   background: var(--accent);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
 /* Bottom callout */
@@ -583,13 +584,13 @@
   overflow: hidden;
   position: relative;
   border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--border));
-  border-radius: 16px;
+  border-radius: 14px;
   background: linear-gradient(
     90deg,
     color-mix(in srgb, var(--accent) 16%, var(--secondary)) 0%,
     color-mix(in srgb, var(--purple-deep) 22%, var(--secondary)) 100%
   );
-  padding: 14px 24px;
+  padding: 10px 22px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -616,7 +617,7 @@
 .calloutText {
   margin: 0;
   text-align: center;
-  font-size: clamp(16px, 1.3vw, 20px);
+  font-size: clamp(15px, 1.2vw, 18px);
   line-height: 1.3;
   font-weight: 600;
 }
