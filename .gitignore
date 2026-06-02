@@ -23,3 +23,6 @@ core.*
 .DS_Store
 Thumbs.db
 .github/eyes/
+
+# Generated PowerPoint exports
+*.pptx
