@@ -1,65 +1,76 @@
-# Built with [DECKIO](https://deckio.art)
+# Enterprise Resilience — It Matters Now More Than Ever
 
-## How to edit this deck?
+A presentation deck that makes the business and architectural case for **enterprise
+resilience and recovery on Azure**, structured around a simple, memorable arc:
+**Protect → Recover → Improve.**
 
-For a smooth ride, use `Dev Containers` locally or use `GitHub Codespaces`. That saves you from installing dependencies yourself. Once the container is up and running, the presentation starts in a simple browser session shared with GitHub Copilot and you can start editing.
+It is the curated, narrative companion to the broader
+[`enterprise-resilience-capability-catalog`](https://github.com/aramsmith/enterprise-resilience-capability-catalog)
+reference deck — where the catalog is the complete encyclopedia of capabilities, this deck
+tells a focused, presentable story.
 
-If you want to run it directly on your machine:
+> **▶ Live deck:** https://aramsmith.github.io/enterprise-resilience-architecture/
+
+---
+
+## The story
+
+| Phase | Slide | Point |
+|-------|-------|-------|
+| — | **Why resiliency matters** | The threat and availability landscape that makes this urgent now |
+| **Protect** | Three failures to defend | The scenarios every enterprise must be ready for |
+| | Five pillars of resilience | Govern · Prevent · Detect · Withstand · Recover |
+| | Minimum Viable Company (MVC) | The operating core that must survive |
+| | Shared responsibility | Three owners working together for reliable systems |
+| | MIRP | Recovery objectives (RTO/RPO/MTPD) as business decisions |
+| **Recover** | Geographic redundancy | Three nested levels: zones, regions, geographies |
+| | HA vs DR patterns | Complementary, not interchangeable |
+| | Objectives → capability | Bridging recovery targets to Azure services |
+| | Well-Architected Framework | How every pillar contributes |
+| | Business Continuity Center | A single cockpit for resilience operations |
+| | Immutable backups | Defeating ransomware's first move |
+| | Azure Site Recovery | Cross-region VM recovery, orchestrated and tested |
+| | Identity resilience | Backups and DR are useless if no one can log in |
+| | Azure SRE Agent | AI joins the on-call rotation |
+| **Improve** | Detect fast to recover fast | AIOps and continuous improvement |
+| | Closing | Resilience is a journey, not a project |
+
+A presenter **switchboard** (hidden tool slide) lets you toggle slides on/off for different
+audiences.
+
+---
+
+## Tech
+
+Built with [DECKIO](https://deckio.art) — slides are React/JSX components rendered by
+`@deckio/deck-engine` and bundled with Vite. Dark theme, accent `#49C5B1`, with custom SVG
+illustrations and a chapter progress tracker.
+
+## Run it locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:5173 in your browser.
-
-Typical flow after GitHub Copilot is ready and the presentation is visible in Simple Browser:
-
-1. Ask GitHub Copilot to make the change you want.
-2. Let GitHub Copilot update the deck files for you.
-3. Review what changed.
-4. Look at the presentation and see the result immediately in real time, thanks to hot reload.
-5. If something feels off, ask GitHub Copilot to refine it and repeat.
-
-## GitHub Copilot in VS Code
-
-Do not make deck changes by editing code directly unless you really need to. This project is set up so GitHub Copilot in VS Code can do most of the work for you.
-
-Use GitHub Copilot Chat in Agent mode and describe the change you want. You can choose the model you like, but we recommend frontier models, `Claude Opus 4.6` or `GPT-5.3+`, for the best experience.
-
-The optimal flow is achieved with `Claude Opus 4.6` in fast mode.
-
-## What Copilot already knows
-
-This repo includes custom instructions and skills. Copilot already knows what files it should touch and what files it should leave alone.
-
-Useful skills:
-
-- `deck-add-slide` for creating a new slide and wiring it into `deck.config.js`
-- `deck-delete-slide` for removing a slide cleanly
-- `deck-inspect` for visually checking a rendered slide
-- `deck-port-powerpoint` for rebuilding a PowerPoint or PDF deck as native DECKIO slides
-- `deck-validate-project` for auditing the whole deck for consistency
-- `deck-sketch` for turning a rough whiteboard idea into a real slide
-
-## Prompt examples
-
-Use prompts like these instead of editing files yourself:
-
-- `Add a slide that explains the rollout phases for strategic customers.`
-- `Make this slide easier to scan and easier to present.`
-- `Remove the speaker invite slide.`
-- `Review this deck and fix anything that looks inconsistent or broken.`
-- `Create a customer case study slide that fits the style of the rest of the presentation.`
-- `Create a new slide based on my sketch.`
-- `Inspect the current progress, tell me what looks off, and make visual improvements.`
-
-## GitHub Copilot CLI
-
-Open GitHub Copilot CLI in this repo:
-
-Do you prefer TUIs? This works with GitHub Copilot CLI too.
+Open http://localhost:5173. Navigate with the on-screen arrows or the ← / → keys.
 
 ```bash
-gh copilot --yolo
+npm run build     # production build to dist/
+npm run preview   # preview the production build
 ```
+
+## Editing
+
+Slides live in `src/slides/` and are registered/ordered in `deck.config.js`. Most on-slide
+text is wrapped in `<Editable>` so it can be edited inline in dev mode. This repo is set up so
+GitHub Copilot can author and refine slides for you — see `AGENTS.md`.
+
+## Deployment
+
+The deck auto-deploys to GitHub Pages on every push to `main` via
+[`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).
+
+---
+
+*Vendor-neutral reference content. Not an official Microsoft publication.*
