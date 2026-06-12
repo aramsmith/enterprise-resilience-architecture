@@ -168,7 +168,7 @@ function AgentChat({ slideIndex }) {
         {/* Header */}
         <div className={styles.chatHeader}>
           <span className={styles.chatAppIcon}>
-            <img src="/azure-sre-agent.png" alt="" width="20" height="20" />
+            <img src={`${import.meta.env.BASE_URL}azure-sre-agent.png`} alt="" width="20" height="20" />
           </span>
           <span className={styles.chatTitle}>Azure SRE Agent</span>
           <span className={styles.chatLive}>
@@ -352,7 +352,7 @@ function ChatMessage({ author, timestamp, user, success, children }) {
         {user ? (
           <span className={styles.chatAvatarInitial}>A</span>
         ) : (
-          <img src="/azure-sre-agent.png" alt="" width="22" height="22" />
+          <img src={`${import.meta.env.BASE_URL}azure-sre-agent.png`} alt="" width="22" height="22" />
         )}
       </div>
       <div className={styles.chatMsgBody}>

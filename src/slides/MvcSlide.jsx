@@ -96,7 +96,7 @@ export default function MvcSlide({ index }) {
             </Editable>
           </div>
           <img
-            src="/mvc-shield.png"
+            src={`${import.meta.env.BASE_URL}mvc-shield.png`}
             alt=""
             aria-hidden="true"
             className={styles.hero}

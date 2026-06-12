@@ -3,7 +3,7 @@ import * as THREE from 'three'
 
 const ROTATION_SPEED = 0.0035
 const ACCENT = 0x49c5b1
-const EARTH_TEXTURE = '/earth-texture.jpg'
+const EARTH_TEXTURE = `${import.meta.env.BASE_URL}earth-texture.jpg`
 
 export default function Globe3D({ size = 124, paused = false }) {
   const containerRef = useRef(null)

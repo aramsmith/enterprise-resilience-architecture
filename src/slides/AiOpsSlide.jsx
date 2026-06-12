@@ -66,7 +66,7 @@ function AiLoopIllustration() {
       <g className={styles.markGh} transform="translate(60 55)">
         <circle r="30" fill="#0e1116" stroke="var(--accent)" strokeWidth="1.8" />
         <image
-          href="/azure-service-health.svg"
+          href={`${import.meta.env.BASE_URL}azure-service-health.svg`}
           x="-19"
           y="-19"
           width="38"
@@ -79,7 +79,7 @@ function AiLoopIllustration() {
       <g className={styles.markCp} transform="translate(260 55)">
         <circle r="30" fill="#0e1116" stroke="#3B82F6" strokeWidth="1.8" />
         <image
-          href="/copilot-logo.svg"
+          href={`${import.meta.env.BASE_URL}copilot-logo.svg`}
           x="-19"
           y="-21"
           width="38"

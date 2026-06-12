@@ -63,7 +63,7 @@ export default function WafSlide({ index }) {
         <div className={styles.stage}>
           <figure className={styles.heroFrame}>
             <img
-              src="/waf-framework.png"
+              src={`${import.meta.env.BASE_URL}waf-framework.png`}
               alt=""
               aria-hidden="true"
               className={styles.hero}

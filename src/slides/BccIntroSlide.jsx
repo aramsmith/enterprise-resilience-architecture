@@ -59,7 +59,7 @@ export default function BccIntroSlide({ index }) {
               <span className={styles.chromeLabel}>Azure portal · Resiliency · Overview</span>
             </div>
             <img
-              src="/bcc-dashboard.png"
+              src={`${import.meta.env.BASE_URL}bcc-dashboard.png`}
               alt=""
               aria-hidden="true"
               className={styles.shot}
