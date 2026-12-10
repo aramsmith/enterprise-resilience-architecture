@@ -1,28 +1,34 @@
 // Hidden-slides store backed by localStorage.
 // Used by SlideCounter to render the eye toggle and auto-skip hidden slides.
 
+import { SLIDE_REGISTRY } from './slideRegistry.js'
+
 const KEY = 'deck-hidden-slides'
-const FIRST_LOAD_KEY = 'deck-hidden-init-v1'
+// Bump the suffix whenever the slide order changes. Stored state is keyed by
+// slide index, so state saved for an older order points at the wrong slides.
+// On a version change we reset once to the defaults below; after that the
+// presenter's toggles persist as before.
+const FIRST_LOAD_KEY = 'deck-hidden-init-v2'
 const listeners = new Set()
 let cache = null
 // Tools-slide indices (e.g. switchboard) are excluded from "presentable"
 // counts so the UI doesn't show "1 hidden" for the always-hidden switchboard.
-const TOOL_INDICES = new Set([22])
+const TOOL_INDICES = new Set(SLIDE_REGISTRY.filter((s) => s.tools).map((s) => s.i))
+// Slides hidden on first load: the switchboard and the "(classic)" variants.
+const DEFAULT_HIDDEN = SLIDE_REGISTRY.filter((s) => s.hiddenByDefault).map((s) => s.i)
 
 function load() {
   if (cache) return cache
   try {
     const raw = typeof window !== 'undefined' ? window.localStorage.getItem(KEY) : null
     cache = new Set(raw ? JSON.parse(raw) : [])
-    // On first load ever, auto-hide the switchboard slide (now at index 22)
-    // so it doesn't appear during arrow-key presentation.
     if (typeof window !== 'undefined' && !window.localStorage.getItem(FIRST_LOAD_KEY)) {
-      cache.add(22)
+      cache = new Set(DEFAULT_HIDDEN)
       window.localStorage.setItem(FIRST_LOAD_KEY, '1')
       try { window.localStorage.setItem(KEY, JSON.stringify([...cache])) } catch { /* ignore */ }
     }
   } catch {
-    cache = new Set()
+    cache = new Set(DEFAULT_HIDDEN)
   }
   return cache
 }
@@ -89,6 +95,14 @@ export function toggleHidden(index, totalSlides) {
 
 export function clearAllHidden() {
   load().clear()
+  save()
+}
+
+/** Restore the default set: classic variants and the switchboard hidden. */
+export function resetHiddenToDefaults() {
+  const s = load()
+  s.clear()
+  DEFAULT_HIDDEN.forEach((i) => s.add(i))
   save()
 }
 

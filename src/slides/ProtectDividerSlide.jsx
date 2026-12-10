@@ -119,7 +119,7 @@ export default function ProtectDividerSlide({ index }) {
       </div>
 
       <SlideCounter />
-      <BottomBar text={<Editable as="span" id="protectDivider.footer">Enterprise Resilience · Phase 1 of 3</Editable>} />
+      <BottomBar text={<Editable as="span" id="protectDivider.footer">Enterprise Resilience · Phase 1 of 4</Editable>} />
     </Slide>
   )
 }

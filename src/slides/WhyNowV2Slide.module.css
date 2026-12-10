@@ -1,0 +1,40 @@
+/* Overrides on top of WhyNowSlide.module.css for the 2026 refresh:
+   four sourced stats instead of three, and a slightly tighter layout. */
+
+.body {
+  gap: 18px;
+}
+
+.stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  max-width: 1136px;
+  padding: 20px 4px;
+}
+
+.stat {
+  justify-content: flex-start;
+  padding: 0 22px;
+  border-left: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.stat:first-child {
+  border-left: none;
+}
+
+.statLabel {
+  max-width: 26ch;
+  min-height: 2.7em;
+}
+
+.points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 4px;
+  max-width: 1136px;
+}
+
+.point {
+  padding: 18px 20px 18px 18px;
+}

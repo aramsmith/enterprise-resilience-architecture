@@ -1,0 +1,91 @@
+/* Overrides layered on top of ClosingSlide.module.css */
+
+.body {
+  gap: 12px;
+}
+
+.hero {
+  gap: 8px;
+}
+
+.title {
+  font-size: clamp(1.8rem, 2.9vw, 2.8rem);
+}
+
+.lead {
+  font-size: clamp(0.92rem, 1.1vw, 1.05rem);
+}
+
+.journey {
+  height: clamp(92px, 12vh, 130px);
+  margin: 0;
+}
+
+/* fourth node pulse offset (base module defines node0–node2) */
+:global(.slide.active) .node3 circle:nth-child(2) { animation-delay: 2.7s; }
+
+.card {
+  min-height: 0;
+  padding: 14px 18px;
+  gap: 6px;
+}
+
+.cardBullets {
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.bullet {
+  font-size: 0.86rem;
+  line-height: 1.36;
+}
+
+.ctaStripe {
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "head"
+    "steps";
+  gap: 10px;
+  padding: 12px 18px 14px;
+}
+
+.ctaHead {
+  grid-area: head;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ctaLead {
+  font-size: 1rem;
+}
+
+.nextSteps {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.nextStep {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  padding: 9px 12px;
+}
+
+.stepNumber {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, var(--border));
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.nextStepText {
+  font-size: 0.82rem;
+  line-height: 1.3;
+}

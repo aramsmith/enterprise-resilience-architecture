@@ -8,9 +8,9 @@ import SlideCounter from '../components/SlideCounter.jsx'
 import LiveTicker from '../components/LiveTicker.jsx'
 import styles from './CoverSlide.module.css'
 
-export default function CoverSlide() {
+export default function CoverSlide({ index = 0 }) {
   return (
-    <Slide index={0} className={styles.cover}>
+    <Slide index={index} className={styles.cover}>
       <div className="accent-bar" />
       <div className={`orb ${styles.orb1}`} />
       <div className={`orb ${styles.orb2}`} />
@@ -27,7 +27,7 @@ export default function CoverSlide() {
           </Editable>
 
           <div className={styles.tickerWrap}>
-            <LiveTicker slideIndex={0} />
+            <LiveTicker slideIndex={index} />
           </div>
 
           <div className={styles.meta}>

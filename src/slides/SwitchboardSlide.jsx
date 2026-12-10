@@ -2,17 +2,18 @@ import { BottomBar, Slide, useSlides } from '@deckio/deck-engine'
 import { useEffect, useState } from 'react'
 import SlideCounter from '../components/SlideCounter.jsx'
 import { SLIDE_REGISTRY } from '../lib/slideRegistry.js'
-import { CHAPTERS } from '../lib/chapters.js'
+import { CHAPTERS, CHAPTER_ORDER } from '../lib/chapters.js'
 import {
   isHidden,
   toggleHidden,
   clearAllHidden,
+  resetHiddenToDefaults,
   subscribe as subscribeHidden,
   flagIntentionalNav,
 } from '../lib/hiddenSlides.js'
 import styles from './SwitchboardSlide.module.css'
 
-const CHAPTER_ORDER = ['intro', 'protect', 'recover', 'improve', 'outro']
+const SWITCHBOARD_COLUMNS = [['intro', 'improve'], ['protect'], ['respond', 'outro'], ['recover']]
 
 export default function SwitchboardSlide({ index }) {
   const { goTo, totalSlides } = useSlides()
@@ -23,6 +24,11 @@ export default function SwitchboardSlide({ index }) {
     chapter: CHAPTERS[chId],
     slides: SLIDE_REGISTRY.filter((s) => s.chapter === chId && !s.tools),
   })).filter((g) => g.slides.length > 0)
+  // Four fixed columns keep all chapters on one screen: the short chapters
+  // share the first column, each main chapter gets its own.
+  const columns = SWITCHBOARD_COLUMNS
+    .map((ids) => grouped.filter((g) => ids.includes(g.chapter.id)))
+    .filter((col) => col.length > 0)
 
   const presentableSlides = SLIDE_REGISTRY.filter((s) => !s.tools)
   const visibleSlides = presentableSlides.filter((s) => !isHidden(s.i))
@@ -85,12 +91,22 @@ export default function SwitchboardSlide({ index }) {
               <button type="button" className={styles.actionBtn} onClick={() => clearAllHidden()}>
                 Show all
               </button>
+              <button
+                type="button"
+                className={styles.actionBtn}
+                onClick={() => resetHiddenToDefaults()}
+                title="Hide the (classic) variants again and show every current slide"
+              >
+                Defaults
+              </button>
             </div>
           </div>
         </header>
 
         <div className={styles.chapterGroups}>
-          {grouped.map(({ chapter, slides }) => (
+          {columns.map((col) => (
+          <div key={col[0].chapter.id} className={styles.chapterColumn}>
+          {col.map(({ chapter, slides }) => (
             <section key={chapter.id} className={`${styles.chapterGroup} ${styles[`group_${chapter.id}`]}`}>
               <header className={styles.groupHeader}>
                 <span className={styles.groupBadge} style={chapter.accent ? { '--ch': chapter.accent } : undefined}>
@@ -108,9 +124,9 @@ export default function SwitchboardSlide({ index }) {
                     <li key={s.i} className={`${styles.tile} ${hidden ? styles.tileHidden : ''}`}>
                       <span className={styles.tileNumber}>{String(s.i + 1).padStart(2, '0')}</span>
                       <div className={styles.tileMain}>
-                        <span className={styles.tileTitle}>{s.title}</span>
+                        <span className={styles.tileTitle} title={s.title}>{s.title}</span>
                         <span className={styles.tileMeta}>
-                          {s.divider ? 'divider · ' : ''}{formatMin(s.budgetMin || 0)}
+                          {s.divider ? 'divider · ' : ''}{s.classic ? 'classic · ' : ''}{formatMin(s.budgetMin || 0)}
                         </span>
                       </div>
                       <button
@@ -140,6 +156,8 @@ export default function SwitchboardSlide({ index }) {
                 })}
               </ul>
             </section>
+          ))}
+          </div>
           ))}
         </div>
       </div>

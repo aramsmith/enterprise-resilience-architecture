@@ -1,0 +1,287 @@
+.body {
+  gap: 14px;
+}
+
+.lead {
+  max-width: none;
+}
+
+/* ── Four clocks ──────────────────────────────── */
+
+.clockSection {
+  display: grid;
+  gap: 8px;
+}
+
+.clocks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26px;
+}
+
+.clock {
+  position: relative;
+  min-width: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 10%, var(--secondary)),
+    var(--secondary)
+  );
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--border));
+  border-radius: 14px;
+  padding: 12px 14px 12px;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+
+/* chevron between sequential clocks */
+.clock:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -19px;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+  transform: translateY(-50%) rotate(45deg);
+  opacity: 0.85;
+}
+
+.clockHead {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.clockNumber {
+  color: color-mix(in srgb, var(--accent) 78%, var(--foreground));
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.clockLabel {
+  color: var(--foreground);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  line-height: 1.1;
+}
+
+.clockKpi {
+  color: var(--accent);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.clockDescription {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+  line-height: 1.38;
+}
+
+.sumBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.sumFormula {
+  color: var(--foreground);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.sumQuote {
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+/* ── KPI cards ────────────────────────────────── */
+
+.objectives {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 0;
+}
+
+.objectiveCard {
+  padding: 12px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.objectiveCard > :last-child {
+  margin-top: auto;
+}
+
+.acronymRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.acronym {
+  font-size: 1.6rem;
+}
+
+.expansion {
+  min-height: 0;
+  font-size: 0.62rem;
+}
+
+.definition {
+  font-size: 0.82rem;
+  line-height: 1.32;
+}
+
+.newBadge {
+  padding: 3px 7px;
+  border-radius: 999px;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--background);
+  background: var(--accent);
+  white-space: nowrap;
+}
+
+/* ── Decision rights ──────────────────────────── */
+
+.decision {
+  display: grid;
+  grid-template-columns: 1.35fr auto auto;
+  align-items: center;
+  gap: 18px;
+  padding: 11px 16px;
+  border-radius: 14px;
+  background: var(--secondary);
+  border: 1px solid var(--border);
+}
+
+.decisionText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.decisionLabel {
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.decisionBody {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 0.84rem;
+  line-height: 1.38;
+}
+
+.tiers {
+  display: flex;
+  gap: 8px;
+}
+
+.tierChip {
+  display: grid;
+  gap: 1px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  min-width: 0;
+}
+
+.tierName {
+  color: var(--accent);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tierText {
+  color: var(--foreground);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.decisionRef {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.source {
+  margin: -2px 0 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  color: var(--muted-foreground);
+  opacity: 0.85;
+}
+
+/* ── Animation ────────────────────────────────── */
+
+@keyframes mirpV2FadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mirpV2FadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+:global(.slide.active) .clock,
+:global(.slide.active) .sumBar,
+:global(.slide.active) .decision,
+:global(.slide.active) .source {
+  opacity: 0;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:global(.slide.active) .clock { animation: mirpV2FadeUp 0.48s forwards; }
+:global(.slide.active) .clock:nth-child(1) { animation-delay: 0.36s; }
+:global(.slide.active) .clock:nth-child(2) { animation-delay: 0.50s; }
+:global(.slide.active) .clock:nth-child(3) { animation-delay: 0.64s; }
+:global(.slide.active) .clock:nth-child(4) { animation-delay: 0.78s; }
+:global(.slide.active) .sumBar { animation: mirpV2FadeIn 0.45s 0.95s forwards; }
+
+:global(.slide.active) .objectiveCard:nth-child(1) { animation-delay: 1.05s; }
+:global(.slide.active) .objectiveCard:nth-child(2) { animation-delay: 1.13s; }
+:global(.slide.active) .objectiveCard:nth-child(3) { animation-delay: 1.21s; }
+:global(.slide.active) .objectiveCard:nth-child(4) { animation-delay: 1.29s; }
+:global(.slide.active) .objectiveCard:nth-child(5) { animation-delay: 1.37s; }
+
+:global(.slide.active) .decision { animation: mirpV2FadeUp 0.5s 1.5s forwards; }
+:global(.slide.active) .source   { animation: mirpV2FadeIn 0.4s 1.65s forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.slide.active) .clock,
+  :global(.slide.active) .sumBar,
+  :global(.slide.active) .decision,
+  :global(.slide.active) .source {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

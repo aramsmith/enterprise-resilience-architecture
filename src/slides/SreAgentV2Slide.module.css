@@ -1,0 +1,197 @@
+.demoNote {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.chat.chat > :nth-child(2) {
+  max-height: 405px;
+}
+
+.demoPill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #FFFFFF;
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.approvalNotice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 34px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #FFFBEB;
+  border: 1px solid #FCD34D;
+  color: #78350F;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.approvalTier {
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: #B45309;
+  color: #FFFFFF;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.approvalStamp {
+  margin-top: 4px;
+  width: fit-content;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: #E0E7FF;
+  color: #3730A3;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.footerResolved {
+  color: #10B981;
+  font-weight: 700;
+}
+
+.card.card {
+  gap: 8px;
+}
+
+.tierStrip {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--secondary) 85%, transparent);
+}
+
+.tierHead {
+  display: grid;
+  gap: 2px;
+}
+
+.tierLabel {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.tierNote {
+  color: var(--muted-foreground);
+  font-size: 0.74rem;
+}
+
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tierItem {
+  min-width: 0;
+}
+
+.tier {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-overlay);
+  opacity: 0.78;
+}
+
+.tierCurrent {
+  opacity: 1;
+  border-color: color-mix(in srgb, var(--accent) 65%, var(--border));
+  background: color-mix(in srgb, var(--accent) 14%, var(--secondary));
+  box-shadow: 0 0 18px -6px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.tierName {
+  flex: 0 0 auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: color-mix(in srgb, var(--accent) 75%, white 25%);
+}
+
+.tierText {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.tierMode {
+  color: var(--foreground);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.tierRule {
+  color: var(--muted-foreground);
+  font-size: 0.76rem;
+  line-height: 1.3;
+}
+
+@keyframes sreV2FadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+:global(.slide.active) .tierStrip {
+  opacity: 0;
+  animation: sreV2FadeUp 0.5s 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.slide.active) .tierStrip {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+@media (max-height: 820px) {
+  .body.body {
+    gap: 10px;
+  }
+
+  .muted.muted {
+    display: none;
+  }
+
+  .card.card {
+    padding: 10px 14px;
+    gap: 6px;
+  }
+
+  .tierStrip {
+    padding: 8px 14px;
+  }
+
+  .tier {
+    padding: 5px 10px;
+  }
+
+  .callout.callout {
+    padding: 7px 22px;
+  }
+}

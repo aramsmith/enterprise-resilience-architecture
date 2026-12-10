@@ -1,0 +1,299 @@
+.secureAi {
+  background: var(--background);
+  padding: 0 0 44px 0;
+}
+
+.orb1 {
+  width: 500px;
+  height: 500px;
+  top: -160px;
+  right: -130px;
+  background: radial-gradient(circle at 40% 40%, var(--accent), color-mix(in srgb, var(--cyan) 26%, transparent) 55%, transparent 75%);
+  opacity: 0.38;
+}
+
+.orb2 {
+  width: 360px;
+  height: 360px;
+  bottom: -80px;
+  left: -60px;
+  background: radial-gradient(circle at 50% 50%, var(--purple-deep), color-mix(in srgb, var(--purple-deep) 28%, transparent) 60%, transparent 78%);
+}
+
+.body {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  gap: 14px;
+}
+
+/* ---- Header ---- */
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 24px;
+  align-items: center;
+}
+
+.headText {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.76rem;
+  color: var(--accent);
+}
+
+.title {
+  margin: 0;
+  font-size: 2.25rem;
+  line-height: 1.12;
+  color: #FFFFFF;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  text-shadow:
+    0 0 22px color-mix(in srgb, var(--accent) 35%, transparent),
+    0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.lead {
+  margin: 0;
+  max-width: 640px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.leadA {
+  color: var(--muted-foreground);
+}
+
+.leadB {
+  background: linear-gradient(90deg, var(--green), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 650;
+}
+
+.diagramStage {
+  display: flex;
+  justify-content: center;
+}
+
+.diagram {
+  width: 400px;
+  height: 230px;
+  filter: drop-shadow(0 18px 36px color-mix(in srgb, var(--accent) 22%, transparent));
+}
+
+.gateway {
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 50%, transparent));
+}
+
+.packet {
+  filter: drop-shadow(0 0 6px var(--accent));
+}
+
+.logLine {
+  animation: secureAiDash 1.2s linear infinite;
+}
+
+.blocked {
+  opacity: 0.75;
+}
+
+@keyframes secureAiDash {
+  to { stroke-dashoffset: -16; }
+}
+
+/* ---- Evidence strip ---- */
+.evidence {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) 1px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 22px;
+  row-gap: 4px;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--border));
+  border-radius: 16px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 15%, var(--secondary)) 0%, color-mix(in srgb, var(--purple-deep) 22%, var(--secondary)) 100%);
+  padding: 12px 22px 10px 24px;
+}
+
+.evidence::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: var(--accent);
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.statValue {
+  flex-shrink: 0;
+  font-size: 2.2rem;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(90deg, var(--green), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.statValueText {
+  flex-shrink: 0;
+  font-size: 1.15rem;
+  line-height: 1.15;
+  font-weight: 800;
+  color: var(--green);
+  max-width: 130px;
+}
+
+.statLabel {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 0.92rem;
+  line-height: 1.35;
+  font-weight: 550;
+}
+
+.evidenceDivider {
+  align-self: stretch;
+  background: color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+
+.evidenceSource {
+  grid-column: 1 / -1;
+  margin: 2px 0 0 0;
+  color: color-mix(in srgb, var(--muted-foreground) 85%, transparent);
+  font-size: 0.72rem;
+}
+
+/* ---- Control cards ---- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--surface-overlay) 64%, var(--secondary)) 0%, var(--secondary) 100%);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 14px 16px 12px;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green), var(--accent), var(--cyan));
+  opacity: 0.78;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  right: -36px;
+  bottom: -42px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--green) 14%, transparent);
+}
+
+.cardLabel {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 6px 0;
+  color: var(--green);
+  font-size: 1.04rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.cardBody {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: color-mix(in srgb, var(--foreground) 88%, transparent);
+  font-size: 0.92rem;
+  line-height: 1.42;
+}
+
+/* ---- Entry choreography ---- */
+@keyframes secureAiFadeDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes secureAiFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes secureAiFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+:global(.slide.active) .eyebrow,
+:global(.slide.active) .title,
+:global(.slide.active) .lead,
+:global(.slide.active) .diagram,
+:global(.slide.active) .evidence,
+:global(.slide.active) .card {
+  opacity: 0;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:global(.slide.active) .eyebrow  { animation: secureAiFadeIn 0.45s 0.05s forwards; }
+:global(.slide.active) .title    { animation: secureAiFadeDown 0.55s 0.12s forwards; }
+:global(.slide.active) .lead     { animation: secureAiFadeIn 0.5s 0.3s forwards; }
+:global(.slide.active) .diagram  { animation: secureAiFadeUp 0.7s 0.4s forwards; }
+:global(.slide.active) .evidence { animation: secureAiFadeUp 0.5s 0.55s forwards; }
+:global(.slide.active) .card     { animation: secureAiFadeUp 0.5s forwards; }
+:global(.slide.active) .card:nth-child(1) { animation-delay: 0.68s; }
+:global(.slide.active) .card:nth-child(2) { animation-delay: 0.76s; }
+:global(.slide.active) .card:nth-child(3) { animation-delay: 0.84s; }
+:global(.slide.active) .card:nth-child(4) { animation-delay: 0.92s; }
+:global(.slide.active) .card:nth-child(5) { animation-delay: 1.0s; }
+:global(.slide.active) .card:nth-child(6) { animation-delay: 1.08s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .logLine { animation: none; }
+  :global(.slide.active) .eyebrow,
+  :global(.slide.active) .title,
+  :global(.slide.active) .lead,
+  :global(.slide.active) .diagram,
+  :global(.slide.active) .evidence,
+  :global(.slide.active) .card {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

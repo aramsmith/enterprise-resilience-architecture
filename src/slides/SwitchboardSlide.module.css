@@ -310,3 +310,57 @@
   background: var(--accent);
   color: var(--background);
 }
+
+/* Four fixed columns (see SWITCHBOARD_COLUMNS) so 40 tiles fit on one screen. */
+.chapterGroups {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+}
+.chapterColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.chapterGroup .tile {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+.chapterGroup .tileList {
+  gap: 2px;
+}
+
+/* Short screens (e.g. 1280x720): drop secondary text so every tile fits. */
+@media (max-height: 820px) {
+  .lead,
+  .chapterGroup .tileMeta {
+    display: none;
+  }
+  .body {
+    gap: 8px;
+    padding-top: 8px;
+  }
+  .chapterGroup {
+    padding: 6px 8px;
+    gap: 2px;
+  }
+  .chapterColumn {
+    gap: 6px;
+  }
+  .summary {
+    grid-template-columns: repeat(4, auto);
+    align-items: center;
+    column-gap: 18px;
+    padding: 8px 14px;
+  }
+  .summary .actions {
+    margin-top: 0;
+  }
+  .header {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .summaryItem,
+  .actionBtn {
+    white-space: nowrap;
+  }
+}
