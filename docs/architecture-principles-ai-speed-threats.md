@@ -11,7 +11,7 @@ Attackers now use AI and automation. This changes the speed and the scale of att
 - The median hand-off from initial access to a second attacker group fell from more than 8 hours (2022) to 22 seconds (2025). Source: Mandiant M-Trends 2026.
 - The average eCrime breakout time is 29 minutes. The fastest is 27 seconds. Source: CrowdStrike Global Threat Report 2026.
 - An AI agent ran 94 steps in about 12.7 minutes against an AWS honeypot. This was a honeypot, not a real breach. AWS has moderate confidence that the agent was autonomous. Source: AWS MadPot, 3 December 2026.
-- Ransomware now aims at "recovery denial". Attackers attack backups, identity and hypervisors first. Source: Mandiant M-Trends 2026. In 2025, 89% of victims had their backup repositories targeted. Source: Veeam 2025.
+- Ransomware now aims at "recovery denial". Attackers attack backups, identity and hypervisors first. Source: Mandiant M-Trends 2026. 89% of organizations hit by ransomware had their backup repositories targeted. Source: Veeam, 2025 Ransomware Trends and Proactive Strategies.
 
 Keep a sense of proportion. The median time from disclosure to exploitation is still 33 days (Datadog Mitigeddon 2026). Minutes is the leading edge, not the median. Sophos found "no evidence of a major AI-driven transformation". The basics still decide the outcome: identity, telemetry and recoverability.
 
@@ -92,7 +92,7 @@ Keep a sense of proportion. The median time from disclosure to exploitation is s
 **Statement.** We can recover the Minimum Viable Company from a separate, identity-isolated recovery plane: a "company in a box".
 
 **Rationale.**
-- Ransomware aims at recovery denial. Attackers target backups, identity and hypervisors (Mandiant). 89% of victims had backup repositories targeted (Veeam 2025).
+- Ransomware aims at recovery denial. Attackers target backups, identity and hypervisors (Mandiant). 89% of organizations hit by ransomware had their backup repositories targeted (Veeam 2025).
 - Replication also replicates corruption and encryption. Azure Site Recovery alone is not a ransomware answer.
 
 **Implications.**
@@ -150,7 +150,7 @@ Keep a sense of proportion. The median time from disclosure to exploitation is s
 
 **Rationale.**
 - Attackers test our surface continuously with agentic tools. We must find the gaps first.
-- WorkOS now runs an agentic self-test of its own external surface with ARTEX.
+- After its October 2026 incident, WorkOS began to regularly test its internet-facing systems with ARTEX. The tests look for systems that are exposed without need and for credentials that can be guessed (WorkOS security bulletin, 6 November 2026).
 - 88% of ransomware payloads run outside business hours (Sophos Active Adversary Report 2026).
 
 **Implications.**
@@ -175,7 +175,8 @@ Keep a sense of proportion. The median time from disclosure to exploitation is s
 - NCSC-UK, "Familiar weaknesses, exploited faster" — https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks
 - Microsoft Security blog, 5 November 2026 — https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/
 - Datadog Mitigeddon 2026 — https://securitylabs.datadoghq.com/articles/introducing-mitigeddon/
-- Veeam 2025 ransomware research (89% of victims had backup repositories targeted)
+- Veeam, "From Risk to Resilience: 2025 Ransomware Trends and Proactive Strategies" (survey of 1,300 organizations; registration required) — https://www.veeam.com/analyst-reports/ransomware-trends_wp.pdf
+- WorkOS security bulletin, "Update for October 30th, 2026 Data Security Incident", 6 November 2026 — https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident
 - CyberFortress, "The 22-Second Window" — https://cyberfortress.com/blog/the-22-second-window-what-ai-has-done-to-the-ransomware-clock/
 - Capgemini, "Speed is the new perimeter" — https://www.capgemini.com/insights/expert-perspectives/speed-is-the-new-perimeter-for-the-next-generation-of-cybersecurity/
 - Florian Roth, "The Age of Defensive Minimalism" — https://cyb3rops.medium.com/the-age-of-defensive-minimalism-b882c2c7144c

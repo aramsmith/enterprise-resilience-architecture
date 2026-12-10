@@ -118,7 +118,8 @@ honeypot, not a real breach.
 - NCSC-UK, "Familiar weaknesses, exploited faster" — https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks
 - Microsoft Security blog (5 Nov 2026) — https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/
 - Datadog Mitigeddon 2026 — https://securitylabs.datadoghq.com/articles/introducing-mitigeddon/
-- Veeam 2025 ransomware research
+- Veeam, "From Risk to Resilience: 2025 Ransomware Trends and Proactive Strategies" — https://www.veeam.com/analyst-reports/ransomware-trends_wp.pdf (registration required)
+- WorkOS security bulletin (6 Nov 2026) — https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident
 - CyberFortress, "The 22-Second Window" — https://cyberfortress.com/blog/the-22-second-window-what-ai-has-done-to-the-ransomware-clock/
 - Capgemini, "Speed is the new perimeter" — https://www.capgemini.com/insights/expert-perspectives/speed-is-the-new-perimeter-for-the-next-generation-of-cybersecurity/
 - Florian Roth, "The Age of Defensive Minimalism" — https://cyb3rops.medium.com/the-age-of-defensive-minimalism-b882c2c7144c

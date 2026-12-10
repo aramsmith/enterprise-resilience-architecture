@@ -12,7 +12,7 @@ const EXERCISES = [
       { id: 'find', text: 'Find exposed endpoints, leaked secrets and old integrations first.' },
       { id: 'register', text: 'Each finding gets an owner and a fix date in the exposure register.' },
     ],
-    note: 'WorkOS now does this with ARTEX, a framework attackers also use.',
+    note: 'WorkOS now regularly tests its internet-facing systems with ARTEX, a framework attackers also use.',
   },
   {
     id: 'drill',
@@ -130,7 +130,7 @@ export default function AttackYourselfSlide({ index }) {
         </section>
 
         <Editable as="p" id="attackYourself.source" className={styles.source}>
-          Sources: CyberFortress, “The 22-Second Window”; Sophos Active Adversary Report 2026; FBI advisory, 13 Nov 2026 (ARTEX).
+          Sources: CyberFortress, “The 22-Second Window”; Sophos Active Adversary Report 2026; FBI advisory, 13 Nov 2026 (ARTEX); WorkOS security bulletin, 6 Nov 2026.
         </Editable>
       </div>
 

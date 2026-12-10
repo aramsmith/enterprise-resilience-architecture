@@ -147,7 +147,7 @@ export default function ScenariosV2Slide({ index }) {
         </div>
 
         <Editable as="p" id="scenariosV2.source" className={v2.source}>
-          Sources: Mandiant M-Trends 2026 · Veeam Ransomware Trends 2025 · Sophos Active Adversary Report 2026 · CISA &amp; NCSC-UK, Nov 2026
+          Sources: Mandiant M-Trends 2026 · Veeam 2025 Ransomware Trends report · Sophos Active Adversary Report 2026 · CISA &amp; NCSC-UK, Nov 2026
         </Editable>
       </div>
 

@@ -164,7 +164,7 @@ export default function BccBackupV2Slide({ index }) {
                   of ransomware victims had their backup repositories targeted.
                 </Editable>
                 <Editable as="span" id="bccBackupV2.stat.source" className={v2.statSource}>
-                  Source: Veeam Ransomware Trends Report 2025
+                  Source: Veeam, 2025 Ransomware Trends and Proactive Strategies
                 </Editable>
               </div>
             </div>
