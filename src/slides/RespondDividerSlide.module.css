@@ -1,0 +1,76 @@
+/* RESPOND divider — animation styles on top of SectionDividerSlide.module.css */
+
+.hero {
+  max-height: 360px;
+}
+
+.statementB {
+  background: linear-gradient(90deg, var(--green), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.pulsePath {
+  animation: pulseDash 1.4s linear infinite;
+}
+@keyframes pulseDash {
+  to { stroke-dashoffset: -22; }
+}
+
+.ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: ripple 2.4s ease-out infinite;
+}
+.rippleB { animation-delay: 1.2s; }
+@keyframes ripple {
+  0%   { opacity: 0.8; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2.1); }
+}
+
+.arc {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 60%, transparent));
+}
+
+.packet {
+  filter: drop-shadow(0 0 8px var(--accent));
+}
+
+.quote {
+  margin: 10px 0 0 0;
+  padding: 8px 18px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--secondary));
+}
+
+.quoteText {
+  color: var(--foreground);
+  font-size: clamp(15px, 1.3vw, 17px);
+  font-weight: 650;
+  font-style: italic;
+}
+
+.quoteBy {
+  color: var(--muted-foreground);
+  font-size: clamp(13px, 1.1vw, 14px);
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulsePath, .ripple {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.sub {
+  max-width: 660px;
+}

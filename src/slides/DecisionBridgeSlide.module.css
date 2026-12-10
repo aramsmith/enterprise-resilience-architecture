@@ -364,3 +364,10 @@
     transform: none;
   }
 }
+
+/* Short screens (e.g. 1280x720): scale the content down so it fits. Layout only. */
+@media (max-height: 860px) {
+  .decisionBridge :global(.content-frame) > * {
+    zoom: 0.8;
+  }
+}

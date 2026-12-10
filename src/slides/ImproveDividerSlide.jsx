@@ -141,7 +141,7 @@ export default function ImproveDividerSlide({ index }) {
         <div className={styles.textBlock}>
           <Reveal index={index} delay={120} from="up">
             <Editable as="p" id="improveDivider.kicker" className={styles.kicker}>
-              Phase 03
+              Phase 04
             </Editable>
           </Reveal>
           <Reveal index={index} delay={240} from="up">
@@ -163,7 +163,7 @@ export default function ImproveDividerSlide({ index }) {
       </div>
 
       <SlideCounter />
-      <BottomBar text={<Editable as="span" id="improveDivider.footer">Enterprise Resilience · Phase 3 of 3</Editable>} />
+      <BottomBar text={<Editable as="span" id="improveDivider.footer">Enterprise Resilience · Phase 4 of 4</Editable>} />
     </Slide>
   )
 }

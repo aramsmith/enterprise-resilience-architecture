@@ -115,7 +115,7 @@ export default function RecoverDividerSlide({ index }) {
         <div className={styles.textBlock}>
           <Reveal index={index} delay={120} from="up">
             <Editable as="p" id="recoverDivider.kicker" className={styles.kicker}>
-              Phase 02
+              Phase 03
             </Editable>
           </Reveal>
           <Reveal index={index} delay={240} from="up">
@@ -137,7 +137,7 @@ export default function RecoverDividerSlide({ index }) {
       </div>
 
       <SlideCounter />
-      <BottomBar text={<Editable as="span" id="recoverDivider.footer">Enterprise Resilience · Phase 2 of 3</Editable>} />
+      <BottomBar text={<Editable as="span" id="recoverDivider.footer">Enterprise Resilience · Phase 3 of 4</Editable>} />
     </Slide>
   )
 }

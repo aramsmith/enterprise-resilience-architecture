@@ -307,3 +307,19 @@
     transform: none;
   }
 }
+
+/* Short screens (e.g. 1280x720): scale the content down so it fits. Layout only. */
+@media (max-height: 860px) {
+  .bccIntro :global(.content-frame) > * {
+    zoom: 0.8;
+  }
+  .bccIntro .shotFrame {
+    align-self: start;
+    justify-self: center;
+  }
+  .bccIntro .shot {
+    width: auto;
+    max-width: 100%;
+    max-height: 58vh;
+  }
+}
